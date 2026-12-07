@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
           name: "HyperTray",
           operatingSystem: "macOS 13 or later",
           applicationCategory: "UtilitiesApplication",
-          softwareVersion: "1.0.0",
+          softwareVersion: "1.1.0",
           license: LICENSE_URL,
           downloadUrl: DOWNLOAD_URL,
           codeRepository: REPO_URL,
@@ -175,7 +175,7 @@ function Landing() {
           className="mx-auto inline-flex items-center gap-2 rounded-full border border-border bg-[oklch(1_0_0_/_0.04)] px-3 py-1 text-xs text-muted-foreground backdrop-blur transition hover:text-foreground"
         >
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_8px_var(--brand)]" />
-          v1.0.0 · Free & open source · macOS 13+
+          v1.1.0 · Free & open source · macOS 13+
         </a>
 
         <h1 className="mx-auto mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
@@ -453,7 +453,7 @@ function Landing() {
           <ol className="mx-auto mt-6 max-w-md space-y-2 text-left text-sm">
             <Step n={1}>
               Download{" "}
-              <code className="font-mono text-xs text-foreground">HyperTray-1.0.0.zip</code> from
+              <code className="font-mono text-xs text-foreground">HyperTray ZIP</code> from
               GitHub Releases.
             </Step>
             <Step n={2}>Unzip it.</Step>

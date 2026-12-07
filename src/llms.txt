@@ -22,7 +22,7 @@ Built by Alik Khilazhev. Logo by Lucy Skyce.
 
 ## Optional
 
-- [Download (GitHub Releases)](https://github.com/alikhil/hypertray/releases/latest): HyperTray-1.0.0.zip — unzip and move HyperTray to Applications.
-- [Source code](https://github.com/alikhil/hypertray)
+- [Download (GitHub Releases)](https://github.com/HyperTray/hypertray/releases/latest): Download the latest ZIP, unzip it, and move HyperTray to Applications.
+- [Source code](https://github.com/HyperTray/hypertray)
 - [Demo video](https://www.youtube.com/watch?v=YAza7daMykM)
 - [alikhil.dev](https://alikhil.dev): Personal site of the maker.
