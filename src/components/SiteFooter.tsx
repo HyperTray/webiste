@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { REPO_URL, LICENSE_URL } from "@/lib/links";
 
 export function SiteFooter() {
@@ -25,14 +26,16 @@ export function SiteFooter() {
           </a>
           .
         </p>
-        <p className="flex gap-4 font-mono">
+        <nav className="flex flex-wrap justify-center gap-4 font-mono" aria-label="Footer">
+          <Link to="/docs/" className="hover:text-foreground">Docs</Link>
+          <Link to="/guides/" className="hover:text-foreground">Guides</Link>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">
             GitHub
           </a>
           <a href={LICENSE_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">
             MIT license
           </a>
-        </p>
+        </nav>
       </div>
     </footer>
   );

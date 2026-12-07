@@ -17,8 +17,10 @@ Built by Alik Khilazhev. Logo by Lucy Skyce.
 ## Pages
 
 - [Home](https://hypertray.app/): Product page with features, screenshots, script examples, demo video and download link.
-- [Script API](https://hypertray.app/docs/scripts): How to write HyperTray Bash scripts — JSON output, limits, Lucide icon names, and examples.
-- [Guide: Claude Code & Codex token usage in the menu bar](https://hypertray.app/docs/claude-codex-usage): Show Claude Code and Codex token usage as menu bar items using ccusage.
+- [Documentation](https://hypertray.app/docs/): HyperTray setup, monitors, and scripting resources.
+- [Mac menu bar guides](https://hypertray.app/guides/): Step-by-step menu bar tutorials.
+- [Script API](https://hypertray.app/docs/scripts/): How to write HyperTray Bash scripts — JSON output, limits, Lucide icon names, and examples.
+- [Guide: Claude Code & Codex token usage in the menu bar](https://hypertray.app/docs/claude-codex-usage/): Show Claude Code and Codex token usage as menu bar items using ccusage.
 
 ## Optional
 

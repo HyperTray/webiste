@@ -1,43 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-
+import { guides } from "@/lib/guides";
+import { guidePath, sitePages } from "@/lib/site-pages";
 import { siteUrl } from "@/lib/site-url";
 
-interface SitemapEntry {
-  path: string;
-  lastmod?: string;
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-  priority?: string;
+function entry(path: string, lastmod?: string) {
+  const url = siteUrl(path).replaceAll("&", "&amp;");
+  return [
+    "  <url>",
+    `    <loc>${url}</loc>`,
+    ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+    "  </url>",
+  ].join("\n");
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/docs/scripts", changefreq: "monthly", priority: "0.8" },
-          { path: "/docs/claude-codex-usage", changefreq: "monthly", priority: "0.7", lastmod: "2026-09-06" },
-        ];
-
-        const urls = entries.map((e) =>
-          [
-            `  <url>`,
-            `    <loc>${siteUrl(e.path.slice(1))}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
-            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-            e.priority ? `    <priority>${e.priority}</priority>` : null,
-            `  </url>`,
-          ]
-            .filter(Boolean)
-            .join("\n"),
-        );
-
+      GET: () => {
         const xml = [
-          `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-          ...urls,
-          `</urlset>`,
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...Object.values(sitePages).map((path) => entry(path)),
+          ...guides.map((guide) => entry(guidePath(guide.slug), guide.updatedAt ?? guide.publishedAt)),
+          "</urlset>",
         ].join("\n");
 
         return new Response(xml, {

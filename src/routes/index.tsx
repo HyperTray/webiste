@@ -1,3 +1,4 @@
+import { sitePages } from "@/lib/site-pages";
 import { releaseAtBuild, useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import type { ReactNode } from "react";
@@ -35,15 +36,15 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:image", content: SHARE },
-      { property: "og:url", content: siteUrl("") },
+      { property: "og:url", content: siteUrl(sitePages.home) },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
       { name: "twitter:image", content: SHARE },
     ],
     links: [
-      { rel: "canonical", href: siteUrl("") },
-      { rel: "related", href: siteUrl("docs/scripts") },
+      { rel: "canonical", href: siteUrl(sitePages.home) },
+      { rel: "related", href: siteUrl(sitePages.scripts) },
     ],
     scripts: [
       {
@@ -140,7 +141,7 @@ function Landing() {
             </span>
             <span>HyperTray</span>
           </Link>
-          <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+          <div className="hidden items-center gap-5 text-sm text-muted-foreground md:flex lg:gap-8">
             <a href="#features" className="transition hover:text-foreground">
               Features
             </a>
@@ -153,8 +154,11 @@ function Landing() {
             <a href="#demo" className="transition hover:text-foreground">
               Watch demo
             </a>
-            <Link to="/docs/scripts" className="transition hover:text-foreground">
+            <Link to="/docs/" className="transition hover:text-foreground">
               Docs
+            </Link>
+            <Link to="/guides/" className="transition hover:text-foreground">
+              Guides
             </Link>
           </div>
           <a
@@ -337,7 +341,7 @@ function Landing() {
             <div className="mt-6 text-sm text-muted-foreground">
               Want the full spec?{" "}
               <Link
-                to="/docs/scripts"
+                to="/docs/scripts/"
                 className="inline-flex items-center gap-1 text-foreground transition hover:text-brand"
               >
                 Read the Script API docs <ArrowRight className="h-3.5 w-3.5" />

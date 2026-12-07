@@ -1,3 +1,4 @@
+import { sitePages } from "@/lib/site-pages";
 import { useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import { useState } from "react";
@@ -6,7 +7,7 @@ import { ArrowLeft, ArrowRight, Copy, ClipboardCheck, Coins, Percent } from "luc
 import { SiteFooter } from "@/components/SiteFooter";
 import { highlightShell } from "@/lib/highlight-shell";
 
-const POST_URL = siteUrl("docs/claude-codex-usage");
+const POST_URL = siteUrl(sitePages.claudeCodexUsage);
 const POST_TITLE = "Show Claude Code & Codex token usage in your macOS menu bar — HyperTray";
 const POST_DESC =
   "Step-by-step guide to building HyperTray custom scripts that render your Claude Code and OpenAI Codex token usage as live tray icons — dollar spend or percentage of your plan limit.";
@@ -83,7 +84,7 @@ export const Route = createFileRoute("/docs/claude-codex-usage")({
           url: POST_URL,
           datePublished: "2026-09-06",
           author: { "@type": "Person", name: "Alik Khilazhev", url: "https://alikhil.dev" },
-          publisher: { "@type": "Organization", name: "HyperTray", url: siteUrl("") },
+          publisher: { "@type": "Organization", name: "HyperTray", url: siteUrl(sitePages.home) },
           proficiencyLevel: "Beginner",
         }),
       },
@@ -182,10 +183,10 @@ function ClaudeCodexGuidePage() {
             <span>HyperTray</span>
           </Link>
           <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-            <Link to="/" className="transition hover:text-foreground">
-              Home
+            <Link to="/docs/" className="transition hover:text-foreground">
+              Docs
             </Link>
-            <Link to="/docs/scripts" className="transition hover:text-foreground">
+            <Link to="/docs/scripts/" className="transition hover:text-foreground">
               Script API
             </Link>
           </div>
@@ -200,11 +201,11 @@ function ClaudeCodexGuidePage() {
 
       <main className="relative z-10 mx-auto max-w-3xl px-6 py-16 md:py-24">
         <Link
-          to="/"
+          to="/docs/"
           className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to HyperTray
+          Back to docs
         </Link>
 
         <p className="mt-8 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
@@ -325,7 +326,7 @@ function ClaudeCodexGuidePage() {
             Codex or Claude Code with &ldquo;show my Claude Code usage as a percentage of my
             plan&rdquo;, and review the file changes it makes. For the full output contract — JSON
             fields, the 5-second limit, icon names — see the{" "}
-            <Link to="/docs/scripts" className="underline-offset-2 text-foreground hover:underline">
+            <Link to="/docs/scripts/" className="underline-offset-2 text-foreground hover:underline">
               Script API docs
             </Link>
             .

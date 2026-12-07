@@ -114,3 +114,22 @@
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent 70%);
 }
+
+.guide-content {
+  @apply space-y-5 leading-relaxed text-muted-foreground;
+}
+.guide-content h2, .guide-content h3 {
+  @apply mt-9 font-semibold text-foreground;
+}
+.guide-content h2 { @apply text-2xl; }
+.guide-content h3 { @apply text-xl; }
+.guide-content a { @apply text-foreground underline underline-offset-4; }
+.guide-content ul { @apply list-disc pl-6; }
+.guide-content ol { @apply list-decimal pl-6; }
+.guide-content li + li { @apply mt-2; }
+.guide-content :not(pre) > code { @apply break-words rounded bg-muted px-1 py-0.5 text-sm; }
+.guide-content pre { @apply overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm; }
+.guide-content blockquote { @apply border-l-2 border-border pl-4; }
+.guide-content img { @apply h-auto max-w-full rounded-lg; }
+.guide-content table { @apply block overflow-x-auto text-sm; }
+.guide-content :is(td, th) { @apply border border-border p-2 text-left; }

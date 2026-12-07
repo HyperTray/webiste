@@ -1,3 +1,4 @@
+import { sitePages } from "@/lib/site-pages";
 import { useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/docs/scripts")({
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: siteUrl("images/hypertray-share.png") },
-      { property: "og:url", content: siteUrl("docs/scripts") },
+      { property: "og:url", content: siteUrl(sitePages.scripts) },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Script API — HyperTray" },
       {
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/docs/scripts")({
       },
       { name: "twitter:image", content: siteUrl("images/hypertray-share.png") },
     ],
-    links: [{ rel: "canonical", href: siteUrl("docs/scripts") }],
+    links: [{ rel: "canonical", href: siteUrl(sitePages.scripts) }],
   }),
   component: DocsScriptsPage,
 });
@@ -69,10 +70,10 @@ function DocsScriptsPage() {
             <span>HyperTray</span>
           </Link>
           <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-            <Link to="/" className="transition hover:text-foreground">
-              Home
+            <Link to="/docs/" className="transition hover:text-foreground">
+              Docs
             </Link>
-            <Link to="/docs/claude-codex-usage" className="transition hover:text-foreground">
+            <Link to="/docs/claude-codex-usage/" className="transition hover:text-foreground">
               Claude &amp; Codex usage
             </Link>
             <a
@@ -95,11 +96,11 @@ function DocsScriptsPage() {
 
       <main className="relative z-10 mx-auto max-w-4xl px-6 py-16 md:py-24">
         <Link
-          to="/"
+          to="/docs/"
           className="inline-flex items-center gap-1 text-sm text-muted-foreground transition hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to HyperTray
+          Back to docs
         </Link>
 
         <h1 className="mt-6 text-4xl font-semibold tracking-tight md:text-5xl">
@@ -265,7 +266,7 @@ echo "{\\"text\\":\\"UTC $time\\",\\"icon\\":\\"clock\\"}"`}</code>
               bar.
             </p>
             <Link
-              to="/docs/claude-codex-usage"
+              to="/docs/claude-codex-usage/"
               className="mt-3 inline-flex items-center gap-1 text-sm text-brand transition hover:underline"
             >
               Claude &amp; Codex usage guide <ArrowRight className="h-3.5 w-3.5" />
