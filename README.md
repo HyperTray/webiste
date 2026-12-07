@@ -15,4 +15,6 @@ Run `npm run build` to prerender the pages into `dist/client/`. The build defaul
 
 ## GitHub Pages
 
-Select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**, then run **Publish website** from the **Actions** tab. The workflow uses the GitHub Pages URL for asset paths and canonical links and publishes `dist/client/`.
+Select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**, then run **Publish website** from the **Actions** tab. The workflow also rebuilds every six hours to update the prerendered version and direct ZIP link from the latest stable HyperTray release. Visitors with JavaScript get a fresh release check when opening the site.
+
+The workflow uses the GitHub Pages URL for asset paths and canonical links and publishes `dist/client/`.

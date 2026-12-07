@@ -1,3 +1,4 @@
+import { releaseAtBuild, useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -18,7 +19,7 @@ import { ScriptTabs } from "@/components/ScriptTabs";
 import { CopyPromptButton } from "@/components/CopyPromptButton";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrayEmulator } from "@/components/TrayEmulator";
-import { DOWNLOAD_URL, REPO_URL, LICENSE_URL, DEMO_VIDEO_ID, DEMO_WATCH_URL } from "@/lib/links";
+import { REPO_URL, LICENSE_URL, DEMO_VIDEO_ID, DEMO_WATCH_URL } from "@/lib/links";
 
 const TITLE = "HyperTray — Make your Mac menu bar your own";
 const DESC =
@@ -53,9 +54,9 @@ export const Route = createFileRoute("/")({
           name: "HyperTray",
           operatingSystem: "macOS 13 or later",
           applicationCategory: "UtilitiesApplication",
-          softwareVersion: "1.1.0",
+          softwareVersion: releaseAtBuild.version,
           license: LICENSE_URL,
-          downloadUrl: DOWNLOAD_URL,
+          downloadUrl: releaseAtBuild.downloadUrl,
           codeRepository: REPO_URL,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           author: { "@type": "Person", name: "Alik Khilazhev", url: "https://alikhil.dev" },
@@ -110,6 +111,7 @@ function Step({ n, children }: { n: number; children: ReactNode }) {
 }
 
 function Landing() {
+  const release = useRelease();
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden />
@@ -156,9 +158,7 @@ function Landing() {
             </Link>
           </div>
           <a
-            href={DOWNLOAD_URL}
-            target="_blank"
-            rel="noreferrer"
+            href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
             Download <Download className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ function Landing() {
           className="mx-auto inline-flex items-center gap-2 rounded-full border border-border bg-[oklch(1_0_0_/_0.04)] px-3 py-1 text-xs text-muted-foreground backdrop-blur transition hover:text-foreground"
         >
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_8px_var(--brand)]" />
-          v1.1.0 · Free & open source · macOS 13+
+          v{release.version} · Free & open source · macOS 13+
         </a>
 
         <h1 className="mx-auto mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
@@ -199,7 +199,7 @@ function Landing() {
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href={DOWNLOAD_URL} target="_blank" rel="noreferrer" className={btnPrimary}>
+          <a href={release.downloadUrl} className={btnPrimary}>
             <Download className="h-4 w-4" /> Download for macOS
           </a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
@@ -448,7 +448,7 @@ function Landing() {
         <div className="surface-card relative overflow-hidden rounded-2xl p-10 text-center md:p-16">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,oklch(0.78_0.18_155/0.18),transparent_60%)]" />
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
-            <span className="text-gradient">Get HyperTray 1.0.</span>
+            <span className="text-gradient">Get HyperTray {release.version}.</span>
           </h2>
           <ol className="mx-auto mt-6 max-w-md space-y-2 text-left text-sm">
             <Step n={1}>
@@ -460,7 +460,7 @@ function Landing() {
             <Step n={3}>Move HyperTray to your Applications folder and open it.</Step>
           </ol>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href={DOWNLOAD_URL} target="_blank" rel="noreferrer" className={btnPrimary}>
+            <a href={release.downloadUrl} className={btnPrimary}>
               <Download className="h-4 w-4" /> Download for macOS
             </a>
             <a href={REPO_URL} target="_blank" rel="noreferrer" className={btnSecondary}>

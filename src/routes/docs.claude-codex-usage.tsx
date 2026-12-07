@@ -1,9 +1,9 @@
+import { useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Copy, ClipboardCheck, Coins, Percent } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { DOWNLOAD_URL } from "@/lib/links";
 import { highlightShell } from "@/lib/highlight-shell";
 
 const POST_URL = siteUrl("docs/claude-codex-usage");
@@ -152,6 +152,7 @@ function TrayResult({
 }
 
 function ClaudeCodexGuidePage() {
+  const release = useRelease();
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden />
@@ -189,9 +190,7 @@ function ClaudeCodexGuidePage() {
             </Link>
           </div>
           <a
-            href={DOWNLOAD_URL}
-            target="_blank"
-            rel="noreferrer"
+            href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
             Download <ArrowRight className="h-3.5 w-3.5" />
@@ -332,9 +331,7 @@ function ClaudeCodexGuidePage() {
             .
           </p>
           <a
-            href={DOWNLOAD_URL}
-            target="_blank"
-            rel="noreferrer"
+            href={release.downloadUrl}
             className="mt-8 inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
           >
             Download HyperTray — it&rsquo;s free <ArrowRight className="h-4 w-4" />

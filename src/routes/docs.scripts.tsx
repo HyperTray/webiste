@@ -1,8 +1,8 @@
+import { useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Terminal, Clock, FileJson, Info, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { DOWNLOAD_URL } from "@/lib/links";
 import { ScriptTabs } from "@/components/ScriptTabs";
 import { CopyPromptButton } from "@/components/CopyPromptButton";
 
@@ -39,6 +39,7 @@ export const Route = createFileRoute("/docs/scripts")({
 });
 
 function DocsScriptsPage() {
+  const release = useRelease();
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden />
@@ -84,9 +85,7 @@ function DocsScriptsPage() {
             </a>
           </div>
           <a
-            href={DOWNLOAD_URL}
-            target="_blank"
-            rel="noreferrer"
+            href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
             Download <ArrowRight className="h-3.5 w-3.5" />
