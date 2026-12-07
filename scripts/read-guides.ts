@@ -8,7 +8,11 @@ function isDate(value: unknown): value is string {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-export function readGuides(directory: URL): Guide[] {
+export function readGuides(directory: URL, includeDrafts = false, now = new Date()): Guide[] {
+  // Compare calendar dates in Madrid, including daylight saving transitions.
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(now);
   const guides: Guide[] = [];
   const slugs = new Set<string>();
 
@@ -18,8 +22,8 @@ export function readGuides(directory: URL): Guide[] {
     if (!frontMatter) throw new Error(`${file}: expected YAML front matter`);
 
     const metadata = parse(frontMatter[1]);
-    if (metadata?.status === "draft") continue;
-    if (metadata?.status !== "published") throw new Error(`${file}: expected draft or published status`);
+    if (metadata?.status === "draft" && !includeDrafts) continue;
+    if (metadata?.status !== "published" && metadata?.status !== "draft") throw new Error(`${file}: expected draft or published status`);
 
     const { slug, description, author, publishedAt, updatedAt } = metadata;
     const heading = /^# ([^\n]+)\n+([\s\S]+)$/.exec(frontMatter[2].trim());
@@ -31,13 +35,21 @@ export function readGuides(directory: URL): Guide[] {
       (updatedAt !== undefined && (!isDate(updatedAt) || updatedAt < publishedAt)) ||
       !heading || !heading[1].trim() || !heading[2].trim()
     ) {
-      throw new Error(`${file}: published guides need a slug, description, author, publication date, H1, and body`);
+      throw new Error(`${file}: guides need a slug, description, author, publication date, H1, and body`);
     }
     if (slugs.has(slug)) throw new Error(`${file}: duplicate guide slug ${slug}`);
     slugs.add(slug);
 
-    guides.push({ slug, description, author, publishedAt, updatedAt, title: heading[1].trim(), body: heading[2].trim() });
+    const status = metadata.status === "draft" ? "draft" : publishedAt > today ? "scheduled" : "published";
+    if (!includeDrafts && status !== "published") continue;
+    guides.push({ status, slug, description, author, publishedAt, updatedAt, title: heading[1].trim(), body: heading[2].trim() });
   }
 
-  return guides.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
+  return guides.sort((a, b) => {
+    const aLive = a.status === "published";
+    const bLive = b.status === "published";
+    if (aLive !== bLive) return aLive ? 1 : -1;
+    const byDate = a.publishedAt.localeCompare(b.publishedAt);
+    return (aLive ? -byDate : byDate) || a.slug.localeCompare(b.slug);
+  });
 }

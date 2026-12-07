@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ResourcePage } from "@/components/ResourcePage";
-import { formatGuideDate, guides } from "@/lib/guides";
+import { formatGuideDate, guideDatePrefix, guides } from "@/lib/guides";
 import { pageHead } from "@/lib/page-head";
 import { sitePages } from "@/lib/site-pages";
 
@@ -26,7 +26,7 @@ function GuidesIndex() {
             </h2>
             <p className="mt-2 text-muted-foreground">{guide.description}</p>
             <time dateTime={guide.publishedAt} className="mt-3 block text-sm text-muted-foreground">
-              {formatGuideDate(guide.publishedAt)}
+              {guideDatePrefix(guide.status)}{formatGuideDate(guide.publishedAt)}
             </time>
           </li>
         ))}

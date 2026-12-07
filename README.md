@@ -19,22 +19,42 @@ Select **GitHub Actions** under **Settings → Pages → Build and deployment �
 
 The workflow uses the GitHub Pages URL for asset paths and canonical links and publishes `dist/client/`.
 
-## Publish a guide
+## Review guides locally
 
-The editorial plan uses the public URL pattern `/guides/<slug>/`. Keep working drafts in the editorial workspace. After review, copy a Markdown file into `content/guides/` with YAML front matter and an H1 as the first heading.
+Run `npm run dev:guides` with Node.js 24 and open `/guides/` at the loopback address printed by Vite. This uses the normal site layout. Drafts and scheduled guides appear first, in planned publication order. Restart the server after editing Markdown or adding assets.
+
+The default dev server and production builds include only published guides. Previewing a draft does not schedule a release. The sitemap omits drafts even in review mode.
+
+## Prepare and publish a guide
+
+Keep one Markdown source at `content/guides/<slug>.md`. Start with YAML front matter followed by an H1.
 
 ```markdown
 ---
-status: published
+status: draft
 slug: custom-menu-bar-icon
-description: Add a Mac menu bar icon with a short Bash script.
+description: Show the ISO week number in your Mac menu bar with a short Bash script.
 author: Alik Khilazhev
 publishedAt: 2027-01-03
 ---
 
-# How to add a custom Mac menu bar icon with a shell script
+# How to add a custom Mac menu bar icon that shows the week number
 
-Start with a working example and show the expected output.
+Article text goes here.
 ```
 
-Add `updatedAt` in YYYY-MM-DD format after substantive edits. Use the same slug as in the content plan. Put screenshots in `public/images/guides/` and link to them from Markdown with descriptive alt text. The build renders articles and adds them to the guide index and sitemap. Files marked `status: draft` are excluded from the build. Restart the dev server after changing guide files.
+Place screenshots and license text files in `content/guides/<slug>/`. Link to them as `/images/guides/<slug>/<filename>` and give each image descriptive alt text. A separate italic paragraph immediately below the image serves as its caption. The build copies these files only for included articles. Files in `public/` always ship.
+
+Use `/guides/<slug>/` for related articles. Links to guides that are still unavailable render as plain text until both guides are included.
+
+After approval, set `status` to `published` and choose `publishedAt` in YYYY-MM-DD format. The first Pages build on or after that date in Europe/Madrid includes the article, its images and its sitemap entry. A draft stays off the built site regardless of its date. Anyone with repository access can read the source, including scheduled articles. Add `updatedAt` after substantive edits.
+
+GitHub Actions runs at 00:23, 06:23, 12:23 and 18:23 UTC. Runs can start late. To publish sooner on the release date, run **Publish website** manually.
+
+After deployment, the IndexNow job checks the live sitemap, verification key and article URLs over HTTPS. It submits new and updated guides plus the guide index. GitHub Actions caches the last accepted dates. Failed submissions retry on the next run. Cache eviction can cause a repeat submission. The public verification file lives at the site root. Google can discover the sitemap through robots.txt.
+
+## Guide images
+
+Keep the original files and link to their original names in Markdown. Use PNG for screenshots with text or transparency and JPEG for photos. The build compares each original with WebP and ships the smaller file. PNG converts losslessly, including alpha. JPEG converts at quality 90. Existing WebP and AVIF files pass through unchanged.
+
+The article layout reserves the image dimensions and shows a tiny inline preview while the full image loads. Keep attribution and license links in the caption when using third-party images.

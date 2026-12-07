@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type UserConfig } from "vite";
+import { guideAssets } from "./scripts/guide-assets.ts";
 import { readGuides } from "./scripts/read-guides.ts";
 import { guidePath, sitePages } from "./src/lib/site-pages.ts";
 import { fetchLatestRelease } from "./src/lib/github-release.ts";
@@ -11,18 +12,21 @@ import { fetchLatestRelease } from "./src/lib/github-release.ts";
 const site = new URL(process.env.SITE_URL || "https://hypertray.app/");
 if (!site.pathname.endsWith("/")) site.pathname += "/";
 
-export default defineConfig(async ({ command }): Promise<UserConfig> => {
-  const guides = readGuides(new URL("./content/guides/", import.meta.url));
+export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
+  const directory = new URL("./content/guides/", import.meta.url);
+  const previewDrafts = command === "serve" && mode === "drafts";
+  const guides = readGuides(directory, previewDrafts);
   const release = await fetchLatestRelease(process.env.GITHUB_TOKEN);
   return {
     base: command === "build" ? site.pathname : "/",
     define: {
       __SITE_URL__: JSON.stringify(site.href),
-      __PUBLISHED_GUIDES__: JSON.stringify(guides),
+      __GUIDES__: JSON.stringify(guides),
       __HYPERTRAY_RELEASE__: JSON.stringify(release),
     },
     resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
     plugins: [
+      await guideAssets(directory, guides),
       tanstackStart({
         prerender: {
           enabled: true,
