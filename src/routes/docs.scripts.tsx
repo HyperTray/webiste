@@ -1,3 +1,4 @@
+import { pageLinks } from "@/lib/page-head";
 import { sitePages } from "@/lib/site-pages";
 import { useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
@@ -14,13 +15,13 @@ export const Route = createFileRoute("/docs/scripts")({
       {
         name: "description",
         content:
-          "How to write Bash scripts for HyperTray on macOS: one JSON object on stdout, 30-second minimum refresh, five-second timeout, Lucide icons, and copy-paste examples.",
+          "Build a HyperTray script monitor on macOS. Learn the JSON output format, Lucide icons, click menus, refresh intervals, and five-second timeout.",
       },
       { property: "og:title", content: "Script API — HyperTray" },
       {
         property: "og:description",
         content:
-          "How to write Bash scripts for HyperTray on macOS: one JSON object on stdout, 30-second minimum refresh, five-second timeout, Lucide icons, and copy-paste examples.",
+          "Build a HyperTray script monitor on macOS. Learn the JSON output format, Lucide icons, click menus, refresh intervals, and five-second timeout.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: siteUrl("images/hypertray-share.png") },
@@ -30,11 +31,11 @@ export const Route = createFileRoute("/docs/scripts")({
       {
         name: "twitter:description",
         content:
-          "How to write Bash scripts for HyperTray on macOS: one JSON object on stdout, 30-second minimum refresh, five-second timeout, Lucide icons, and copy-paste examples.",
+          "Build a HyperTray script monitor on macOS. Learn the JSON output format, Lucide icons, click menus, refresh intervals, and five-second timeout.",
       },
       { name: "twitter:image", content: siteUrl("images/hypertray-share.png") },
     ],
-    links: [{ rel: "canonical", href: siteUrl(sitePages.scripts) }],
+    links: pageLinks(sitePages.scripts),
   }),
   component: DocsScriptsPage,
 });
@@ -120,7 +121,7 @@ function DocsScriptsPage() {
           <InfoCard
             icon={FileJson}
             title="JSON output"
-            desc="Print a single JSON object to stdout. HyperTray reads icon, text, and icon_color from it."
+            desc="Print a single JSON object to stdout. Use icon, text, icon_color, and an optional menu object."
           />
           <InfoCard
             icon={Clock}
@@ -132,8 +133,7 @@ function DocsScriptsPage() {
         <section className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight">Expected output</h2>
           <p className="mt-3 text-muted-foreground">
-            Your script must print exactly one JSON object to stdout. All fields are optional
-            strings, but at least one of{" "}
+            Your script must print exactly one JSON object to stdout. Include at least one nonempty{" "}
             <code className="rounded bg-[oklch(1_0_0_/_0.06)] px-1.5 py-0.5 font-mono text-xs">
               icon
             </code>{" "}
@@ -141,12 +141,12 @@ function DocsScriptsPage() {
             <code className="rounded bg-[oklch(1_0_0_/_0.06)] px-1.5 py-0.5 font-mono text-xs">
               text
             </code>{" "}
-            is required.
+            field.
           </p>
 
           <div className="mt-6 overflow-hidden rounded-xl border border-border bg-[oklch(0.14_0.015_265_/_0.6)] p-5">
             <pre className="font-mono text-sm leading-relaxed">
-              <code>{`{
+              <code className="language-json">{`{
   "text": "UTC 14:05",
   "icon": "clock",
   "icon_color": "#34C759"
@@ -156,7 +156,7 @@ function DocsScriptsPage() {
 
           <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-[10px] font-semibold text-brand">
+              <span aria-hidden className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-[10px] font-semibold text-brand">
                 1
               </span>
               <span>
@@ -176,7 +176,7 @@ function DocsScriptsPage() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-[10px] font-semibold text-brand">
+              <span aria-hidden className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-[10px] font-semibold text-brand">
                 2
               </span>
               <span>
@@ -185,7 +185,7 @@ function DocsScriptsPage() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-[10px] font-semibold text-brand">
+              <span aria-hidden className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-[10px] font-semibold text-brand">
                 3
               </span>
               <span>
@@ -196,6 +196,38 @@ function DocsScriptsPage() {
               </span>
             </li>
           </ul>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-semibold tracking-tight">Show details on click</h2>
+          <p className="mt-3 text-muted-foreground">
+            In HyperTray 1.1.0 or later, include a <code>menu</code> object to show extra
+            information when someone clicks the script monitor. The top-level <code>icon</code>
+            {" "}and <code>text</code> still control what appears in the menu bar.
+          </p>
+          <pre className="mt-5 overflow-x-auto rounded-xl border border-border bg-muted p-5 text-sm">
+            <code className="language-json">{`{
+  "icon": "check",
+  "text": "Ready",
+  "menu": {
+    "text": "The export completed.",
+    "items": [
+      {
+        "title": "report.csv",
+        "detail": "Available for review",
+        "icon": "file",
+        "timestamp": "2026-12-08T10:00:00Z"
+      }
+    ]
+  }
+}`}</code>
+          </pre>
+          <p className="mt-3 text-muted-foreground">
+            Both <code>menu.text</code> and <code>menu.items</code> are optional. HyperTray
+            shows up to 30 rows in the order supplied. Each row needs a <code>title</code> and
+            can include a <code>detail</code>, a Lucide <code>icon</code>, and an ISO 8601{" "}
+            <code>timestamp</code>. Recent timestamps display as relative time.
+          </p>
         </section>
 
         <section className="mt-16">

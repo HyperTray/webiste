@@ -6,6 +6,7 @@
     "dev": "vite dev",
     "dev:guides": "vite dev --mode drafts --host 127.0.0.1",
     "build": "vite build",
+    "postbuild": "node scripts/build-agent-content.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -24,10 +25,15 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "cheerio": "^1.2.0",
+    "rehype-parse": "^9.0.1",
+    "rehype-remark": "^10.0.1",
+    "remark-stringify": "^11.0.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.2.1",
     "tw-animate-css": "^1.3.4",
     "typescript": "^5.8.3",
+    "unified": "^11.0.5",
     "vite": "^8.0.16",
     "yaml": "^2.9.1"
   }

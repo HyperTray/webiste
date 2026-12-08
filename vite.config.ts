@@ -47,14 +47,12 @@ export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
         apply: "build",
         applyToEnvironment: (environment) => environment.name === "client",
         generateBundle() {
-          for (const fileName of ["robots.txt", "llms.txt"]) {
-            const template = readFileSync(new URL(`./src/${fileName}`, import.meta.url), "utf8");
-            this.emitFile({
-              type: "asset",
-              fileName,
-              source: template.replaceAll("https://hypertray.app/", site.href),
-            });
-          }
+          const robots = readFileSync(new URL("./src/robots.txt", import.meta.url), "utf8");
+          this.emitFile({
+            type: "asset",
+            fileName: "robots.txt",
+            source: robots.replaceAll("https://hypertray.app/", site.href),
+          });
         },
       },
     ],

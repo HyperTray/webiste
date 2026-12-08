@@ -1,4 +1,12 @@
+import { markdownPath } from "./agent-paths";
 import { siteUrl } from "./site-url";
+
+export function pageLinks(path: string) {
+  return [
+    { rel: "canonical", href: siteUrl(path) },
+    { rel: "alternate", type: "text/markdown", href: siteUrl(markdownPath(path)) },
+  ];
+}
 
 export function pageHead(path: string, title: string, description: string, type = "website") {
   const url = siteUrl(path);
@@ -17,6 +25,6 @@ export function pageHead(path: string, title: string, description: string, type 
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: image },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: pageLinks(path),
   };
 }

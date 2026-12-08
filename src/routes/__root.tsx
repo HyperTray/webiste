@@ -1,4 +1,5 @@
-import { publicAsset } from "@/lib/site-url";
+import { llmsPath } from "@/lib/agent-paths";
+import { publicAsset, siteUrl } from "@/lib/site-url";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -86,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "Free, open-source macOS app that shows USB connections, website uptime, ping latency, and your own shell script output in the menu bar." },
     ],
     links: [
+      { rel: "describedby", href: siteUrl(llmsPath) },
       { rel: "icon", href: publicAsset("favicon.svg"), type: "image/svg+xml" },
       {
         rel: "stylesheet",

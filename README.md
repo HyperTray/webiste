@@ -58,3 +58,7 @@ After deployment, the IndexNow job checks the live sitemap, verification key and
 Keep the original files and link to their original names in Markdown. Use PNG for screenshots with text or transparency and JPEG for photos. The build compares each original with WebP and ships the smaller file. PNG converts losslessly, including alpha. JPEG converts at quality 90. Existing WebP and AVIF files pass through unchanged.
 
 The article layout reserves the image dimensions and shows a tiny inline preview while the full image loads. Keep attribution and license links in the caption when using third-party images.
+
+## Agent-readable content
+
+`npm run build` generates `llms.txt`, `llms-full.txt`, and an `index.md` companion for every canonical HTML page in the sitemap. The Markdown contains the page's main content and links back to the HTML source. Publishing a guide adds it to all three artifacts through the same date and status rules that control the public sitemap.

@@ -1,4 +1,5 @@
-import { sitePages } from "@/lib/site-pages";
+import { pageLinks } from "@/lib/page-head";
+import { sitePages, sitePageLastModified } from "@/lib/site-pages";
 import { useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
 import { useState } from "react";
@@ -8,9 +9,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { highlightShell } from "@/lib/highlight-shell";
 
 const POST_URL = siteUrl(sitePages.claudeCodexUsage);
+const UPDATED = sitePageLastModified[sitePages.claudeCodexUsage];
 const POST_TITLE = "Show Claude Code & Codex token usage in your macOS menu bar — HyperTray";
 const POST_DESC =
-  "Step-by-step guide to building HyperTray custom scripts that render your Claude Code and OpenAI Codex token usage as live tray icons — dollar spend or percentage of your plan limit.";
+  "Step-by-step guide to building HyperTray custom scripts that show local Claude Code and Codex token usage and estimated costs in the Mac menu bar.";
 
 const CLAUDE_COST_SCRIPT = `# Today's Claude Code spend via ccusage
 # https://ccusage.com/guide/
@@ -20,9 +22,9 @@ cost=$(npx ccusage@latest daily --json \\
 
 echo "{\\"text\\": \\"$cost\\", \\"icon\\": \\"coins\\"}"`;
 
-const CLAUDE_PERCENT_SCRIPT = `# Claude Code usage as % of your plan's 5-hour block
-# ccusage tracks the active block; we compare against your limit
-LIMIT=19000000  # tokens per block on your plan (adjust!)
+const CLAUDE_PERCENT_SCRIPT = `# Claude Code usage as % of a local token target
+# ccusage reports logged tokens for the active block
+LIMIT=19000000  # your own token target for comparison
 
 pct=$(npx ccusage@latest blocks --active --json \\
   | jq -r --argjson limit "$LIMIT" \\
@@ -72,7 +74,7 @@ export const Route = createFileRoute("/docs/claude-codex-usage")({
       { name: "twitter:description", content: POST_DESC },
       { name: "twitter:image", content: siteUrl("images/hypertray-share.png") },
     ],
-    links: [{ rel: "canonical", href: POST_URL }],
+    links: pageLinks(sitePages.claudeCodexUsage),
     scripts: [
       {
         type: "application/ld+json",
@@ -83,6 +85,7 @@ export const Route = createFileRoute("/docs/claude-codex-usage")({
           description: POST_DESC,
           url: POST_URL,
           datePublished: "2026-09-06",
+          dateModified: UPDATED,
           author: { "@type": "Person", name: "Alik Khilazhev", url: "https://alikhil.dev" },
           publisher: { "@type": "Organization", name: "HyperTray", url: siteUrl(sitePages.home) },
           proficiencyLevel: "Beginner",
@@ -209,7 +212,7 @@ function ClaudeCodexGuidePage() {
         </Link>
 
         <p className="mt-8 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-          Docs · September 6, 2026
+          By Alik Khilazhev · Updated <time dateTime={UPDATED}>{UPDATED}</time>
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
           <span className="text-gradient">
@@ -217,9 +220,9 @@ function ClaudeCodexGuidePage() {
           </span>
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          If you spend your day inside AI coding agents, your token budget is the one number worth
-          keeping an eye on. Here is how to turn it into a tiny live tray icon with a HyperTray
-          custom script — dollar spend, or a percentage of your plan limit.
+          Show local Claude Code or Codex token usage in your Mac menu bar with a HyperTray custom
+          script. The examples display estimated costs or compare logged tokens with a threshold
+          you choose.
         </p>
 
         <section className="mt-14">
@@ -240,8 +243,9 @@ function ClaudeCodexGuidePage() {
             >
               ccusage
             </a>{" "}
-            tools, which parse the session logs the CLIs already write to your disk. No API keys, no
-            network calls, no rate limits.
+            tools, which read session logs from disk. The reported costs are estimates based on
+            model pricing. Running a package with <code>npx</code> can contact the npm registry,
+            and ccusage can fetch pricing data.
           </p>
         </section>
 
@@ -250,33 +254,32 @@ function ClaudeCodexGuidePage() {
             1. Claude Code — today&rsquo;s spend
           </h2>
           <p className="mt-3 text-muted-foreground">
-            The simplest version: show today&rsquo;s total Claude Code cost next to a coins icon.
+            The simplest version: show today&rsquo;s estimated Claude Code cost next to a coins icon.
             The result renders as{" "}
             <TrayResult icon={Coins} text="$4.21" color="oklch(0.82 0.16 85)" /> in your menu bar.
           </p>
           <CodeBlock code={CLAUDE_COST_SCRIPT} label="claude-cost.sh" />
           <p className="mt-3 text-sm text-muted-foreground">
-            Set the automation interval to every 5 minutes — ccusage reads local files, so it is
-            fast and finishes well inside HyperTray&rsquo;s 5-second limit.
+            Start with a five-minute refresh interval. Run the command in Terminal before adding it
+            to HyperTray, since package downloads or large logs can exceed the five-second limit.
           </p>
         </section>
 
         <section className="mt-14">
           <h2 className="text-2xl font-semibold tracking-tight">
-            2. Claude Code — percentage of your plan
+            2. Claude Code — percent of a local token target
           </h2>
           <p className="mt-3 text-muted-foreground">
-            On a Pro or Max plan, what you actually care about is how much of the current 5-hour
-            block you have burned through. ccusage exposes the active block; divide its tokens by
-            your plan&rsquo;s limit and print a percentage. The result renders as{" "}
+            Divide the active block&rsquo;s logged tokens by a target you set. This gives you a
+            reference point for your own activity. The result renders as{" "}
             <TrayResult icon={Percent} text="63%" color="oklch(0.75 0.15 280)" />.
           </p>
           <CodeBlock code={CLAUDE_PERCENT_SCRIPT} label="claude-percent.sh" />
           <div className="mt-4 rounded-lg border border-border bg-[oklch(1_0_0_/_0.03)] p-4 text-sm text-muted-foreground">
-            Adjust <code className="font-mono text-xs">LIMIT</code> to your plan. You can find your
-            real block limit by running{" "}
-            <code className="font-mono text-xs">npx ccusage@latest blocks --active --json</code>{" "}
-            once when you hit 100% and noting the token count.
+            Set <code>LIMIT</code> to your chosen token target. The percentage is an estimate based
+            on local logs. For your actual subscription usage, check the provider&rsquo;s usage
+            interface. <a className="underline" href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Claude usage limits</a> vary with factors like
+            model, context, and features.
           </div>
         </section>
 
@@ -289,8 +292,7 @@ function ClaudeCodexGuidePage() {
             <code className="rounded bg-[oklch(1_0_0_/_0.06)] px-1.5 py-0.5 font-mono text-xs">
               icon_color
             </code>{" "}
-            field. Use it to turn the icon amber past 70% and red past 90%, so the tray warns you
-            before the block runs out:
+            field. Use it to turn the icon amber at 70% and red at 90% of your own target.
           </p>
           <CodeBlock code={CLAUDE_COLOR_SCRIPT} label="claude-percent-color.sh" />
         </section>
@@ -317,8 +319,9 @@ function ClaudeCodexGuidePage() {
               Add a Custom Script monitor, choose the file, and set the interval to 300 seconds.
             </li>
             <li>
-              The icon appears in your menu bar. Tip: install ccusage globally so each run stays
-              under the five-second limit.
+              The icon appears in your menu bar. If <code>npx</code> is too slow, install a tested
+              ccusage version first and call its executable from the script. Check that the script
+              can find Node.js and <code>jq</code> when run by HyperTray.
             </li>
           </ol>
           <p className="mt-4 text-muted-foreground">

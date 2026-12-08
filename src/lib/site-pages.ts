@@ -6,6 +6,11 @@ export const sitePages = {
   guides: "/guides/",
 } as const;
 
+export const sitePageLastModified: Partial<Record<string, string>> = {
+  [sitePages.scripts]: "2026-12-08",
+  [sitePages.claudeCodexUsage]: "2026-12-08",
+};
+
 export function guidePath(slug: string) {
   return `${sitePages.guides}${slug}/`;
 }

@@ -1,3 +1,4 @@
+import { pageLinks } from "@/lib/page-head";
 import { sitePages } from "@/lib/site-pages";
 import { releaseAtBuild, useRelease } from "@/lib/use-release";
 import { siteUrl, publicAsset } from "@/lib/site-url";
@@ -22,7 +23,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { TrayEmulator } from "@/components/TrayEmulator";
 import { REPO_URL, LICENSE_URL, DEMO_VIDEO_ID, DEMO_WATCH_URL } from "@/lib/links";
 
-const TITLE = "HyperTray — Make your Mac menu bar your own";
+const TITLE = "HyperTray — Automate your Mac menu bar";
 const DESC =
   "HyperTray is a free, open-source macOS app that shows USB connections, website uptime, ping latency, and your own shell script output in the menu bar.";
 const SHARE = siteUrl("images/hypertray-share.png");
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: SHARE },
     ],
     links: [
-      { rel: "canonical", href: siteUrl(sitePages.home) },
+      ...pageLinks(sitePages.home),
       { rel: "related", href: siteUrl(sitePages.scripts) },
     ],
     scripts: [
@@ -170,6 +171,8 @@ function Landing() {
         </nav>
       </header>
 
+      <main>
+
       {/* Hero */}
       <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24 pt-16 text-center md:pt-24">
         <a
@@ -183,7 +186,7 @@ function Landing() {
         </a>
 
         <h1 className="mx-auto mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
-          <span className="text-gradient">Make your Mac menu bar your own.</span>
+          <span className="text-gradient">Automate your Mac menu bar.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-xl text-pretty text-base text-muted-foreground md:text-lg">
@@ -484,6 +487,8 @@ function Landing() {
           </p>
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
     </div>
