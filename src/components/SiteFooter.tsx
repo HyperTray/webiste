@@ -29,6 +29,7 @@ export function SiteFooter() {
         <nav className="flex flex-wrap justify-center gap-4 font-mono" aria-label="Footer">
           <Link to="/docs/" className="hover:text-foreground">Docs</Link>
           <Link to="/guides/" className="hover:text-foreground">Guides</Link>
+          <Link to="/search/" className="hover:text-foreground">Search</Link>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">
             GitHub
           </a>

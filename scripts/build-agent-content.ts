@@ -1,11 +1,14 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { load } from "cheerio";
 import rehypeParse from "rehype-parse";
 import rehypeRemark from "rehype-remark";
 import remarkGfm from "remark-gfm";
 import remarkStringify from "remark-stringify";
 import { unified } from "unified";
-import { llmsPath, markdownPath } from "../src/lib/agent-paths.ts";
+import { parse } from "yaml";
+import { agentCatalogPath, llmsPath, markdownPath, searchIndexPath, searchPagePath, skillsIndexPath } from "../src/lib/agent-paths.ts";
+import type { SearchPage } from "../src/lib/site-search.ts";
 import { DEMO_WATCH_URL, REPO_URL } from "../src/lib/links.ts";
 
 const output = new URL("../dist/client/", import.meta.url);
@@ -52,12 +55,60 @@ const pages = canonicalUrls.map((canonical) => {
   const cleanHtml = (body.html() ?? "").replace(/<!--[\s\S]*?-->/g, "");
   const markdown = `# ${title}\n\nSource: ${canonical.href}\n\n${String(toMarkdown.processSync(cleanHtml)).trim()}\n`;
   writeFileSync(file(markdownPath(path)), markdown);
-  return { path, title, description, alternate, markdown };
+  const search: SearchPage = { url: canonical.href, markdownUrl: alternate, title, description, text: markdown };
+  return { path, title, description, alternate, markdown, search };
 });
 
 const entry = ({ title, alternate, description }: typeof pages[number]) =>
   `- [${title.replace(/[\[\]\\]/g, "\\$&")}](${alternate}): ${description.replace(/\s+/g, " ")}`;
-const full = new URL("llms-full.txt", home).href;
+const onSite = (path: string) => new URL(path.slice(1), home).href;
+const full = onSite("/llms-full.txt");
+const skillName = "hypertray-script-monitor";
+const skillPath = `/.well-known/agent-skills/${skillName}/SKILL.md`;
+const skill = readFileSync(new URL(`../skills/${skillName}/SKILL.md`, import.meta.url));
+const frontMatter = /^---\r?\n([\s\S]+?)\r?\n---/.exec(skill.toString("utf8"));
+const metadata = frontMatter && parse(frontMatter[1]);
+if (metadata?.name !== skillName || typeof metadata.description !== "string" || !metadata.description.trim()) {
+  throw new Error(`Invalid front matter for ${skillName}`);
+}
+
+function writeJson(path: string, value: unknown) {
+  writeFileSync(file(path), JSON.stringify(value, null, 2) + "\n");
+}
+
+mkdirSync(new URL(".", file(skillPath)), { recursive: true });
+writeFileSync(file(skillPath), skill);
+writeJson(skillsIndexPath, {
+  $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  skills: [{
+    name: skillName,
+    type: "skill-md",
+    description: metadata.description,
+    url: onSite(skillPath),
+    digest: `sha256:${createHash("sha256").update(skill).digest("hex")}`,
+  }],
+});
+writeJson(searchIndexPath, pages.map(({ search }) => search));
+writeJson(agentCatalogPath, {
+  specVersion: "1.0",
+  host: { displayName: "HyperTray", identifier: home.href },
+  entries: [
+    {
+      identifier: `urn:air:${home.hostname}:${skillName}:skill`,
+      displayName: "HyperTray Script Monitor Skill",
+      type: "text/markdown",
+      url: onSite(skillPath),
+      representativeQueries: ["build a HyperTray script monitor", "fix invalid JSON from a HyperTray script"],
+    },
+    {
+      identifier: `urn:air:${home.hostname}:documentation-search:index`,
+      displayName: "HyperTray Documentation Search Index",
+      type: "application/json",
+      url: onSite(searchIndexPath),
+      representativeQueries: ["find the HyperTray Script API", "find HyperTray Mac menu bar tutorials"],
+    },
+  ],
+});
 const guidePages = pages.filter(({ path }) => path.startsWith("/guides/") && path !== "/guides/");
 const corePages = pages.filter((page) => !guidePages.includes(page));
 const index = [
@@ -68,6 +119,9 @@ const index = [
   ...(guidePages.length ? [["## Guides", ...guidePages.map(entry)].join("\n")] : []),
   [
     "## Optional",
+    `- [Documentation search](${onSite(searchPagePath)}): Search the published site in a browser.`,
+    `- [Search index](${onSite(searchIndexPath)}): Search published titles, descriptions, and page text locally.`,
+    `- [Script monitor skill](${onSite(skillPath)}): Build and troubleshoot a HyperTray script monitor.`,
     `- [Complete Markdown corpus](${full}): All published pages in one file for bulk reading.`,
     `- [App source and releases](${REPO_URL}): Swift source, MIT license, and stable downloads.`,
     `- [HyperTray demo video](${DEMO_WATCH_URL}): A walkthrough of the Mac app.`,

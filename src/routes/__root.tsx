@@ -1,4 +1,4 @@
-import { llmsPath } from "@/lib/agent-paths";
+import { agentCatalogPath, llmsPath, searchPagePath } from "@/lib/agent-paths";
 import { publicAsset, siteUrl } from "@/lib/site-url";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -88,6 +88,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "describedby", href: siteUrl(llmsPath) },
+      { rel: "search", href: siteUrl(searchPagePath) },
+      { rel: "ai-catalog", href: siteUrl(agentCatalogPath) },
       { rel: "icon", href: publicAsset("favicon.svg"), type: "image/svg+xml" },
       {
         rel: "stylesheet",

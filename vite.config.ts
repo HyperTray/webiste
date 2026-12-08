@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type UserConfig } from "vite";
+import { searchPagePath } from "./src/lib/agent-paths.ts";
 import { guideAssets } from "./scripts/guide-assets.ts";
 import { readGuides } from "./scripts/read-guides.ts";
 import { guidePath, sitePages } from "./src/lib/site-pages.ts";
@@ -36,6 +37,7 @@ export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
         },
         pages: [
           ...Object.values(sitePages).map((path) => ({ path })),
+          { path: searchPagePath },
           ...guides.map(({ slug }) => ({ path: guidePath(slug) })),
           { path: "/sitemap.xml", prerender: { autoSubfolderIndex: false } },
         ],

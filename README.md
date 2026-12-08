@@ -62,3 +62,5 @@ The article layout reserves the image dimensions and shows a tiny inline preview
 ## Agent-readable content
 
 `npm run build` generates `llms.txt`, `llms-full.txt`, and an `index.md` companion for every canonical HTML page in the sitemap. The Markdown contains the page's main content and links back to the HTML source. Publishing a guide adds it to all three artifacts through the same date and status rules that control the public sitemap.
+
+The same build publishes the search index for `/search/` and two discovery manifests under `/.well-known/`. Edit the public HyperTray skill in `skills/hypertray-script-monitor/SKILL.md`. The build recalculates its digest.
