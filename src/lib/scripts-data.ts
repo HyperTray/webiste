@@ -115,7 +115,10 @@ Rules:
 - The script must finish within five seconds.
 - It must print exactly one JSON object to stdout.
 - Optional string fields: "text" (at most 10 characters, longer text is cut), "icon" (a Lucide icon name in kebab-case, see https://lucide.dev/icons), "icon_color" (#RRGGBB or RGB, e.g. "#34C759" or "52,199,89").
-- At least "text" or "icon" is required.
+- At least "text" or "icon" is required. Keep monitor stdout within 1 MiB.
+- Since HyperTray 1.1.0, use optional menu.text and menu.items for click details. Each item requires title and can include detail, a Lucide icon and an ISO 8601 timestamp. Return up to 30 items in display order. Each run replaces the list. For history, read a log or retain a bounded set of samples.
+- Only if I request buttons and my build has Menu actions, add menu.actions with up to 8 objects such as {"id":"disk","title":"Check free space"}. Use distinct case-sensitive IDs of 1–64 ASCII letters, digits, hyphens or underscores and titles up to 60 characters. Tell me how to bind each ID to a separate trusted Bash file in Custom Script → Menu actions. Never put commands, arguments or paths in the monitor output.
+- Actions have five seconds. Exit 0 means success. Optionally print status: followed by a short safe message on the first stdout line. On failure exit nonzero and write a brief diagnostic to stderr. Keep secrets out of the menu.
 - Use only tools available on macOS or installed by me (curl, jq, gh, etc.). Escape values so the JSON stays valid.
 
 Save the script in ~/HyperTrayScripts/ and tell me the absolute path, so I can choose it in HyperTray (Custom Script automation).
