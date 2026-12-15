@@ -5,6 +5,7 @@ import { siteUrl, publicAsset } from "@/lib/site-url";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Terminal, Clock, FileJson, Info, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ScriptMenuDocs } from "@/components/ScriptMenuDocs";
 import { ScriptTabs } from "@/components/ScriptTabs";
 import { CopyPromptButton } from "@/components/CopyPromptButton";
 
@@ -15,13 +16,13 @@ export const Route = createFileRoute("/docs/scripts")({
       {
         name: "description",
         content:
-          "Build a HyperTray script monitor on macOS. Learn the JSON output format, Lucide icons, click menus, refresh intervals, and five-second timeout.",
+          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and preview trusted buttons with menu.actions.",
       },
       { property: "og:title", content: "Script API — HyperTray" },
       {
         property: "og:description",
         content:
-          "Build a HyperTray script monitor on macOS. Learn the JSON output format, Lucide icons, click menus, refresh intervals, and five-second timeout.",
+          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and preview trusted buttons with menu.actions.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: siteUrl("images/hypertray-share.png") },
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/docs/scripts")({
       {
         name: "twitter:description",
         content:
-          "Build a HyperTray script monitor on macOS. Learn the JSON output format, Lucide icons, click menus, refresh intervals, and five-second timeout.",
+          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and preview trusted buttons with menu.actions.",
       },
       { name: "twitter:image", content: siteUrl("images/hypertray-share.png") },
     ],
@@ -112,6 +113,11 @@ function DocsScriptsPage() {
           bar. This page covers the output format, limits, icon names, and working examples.
         </p>
 
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand">
+          <a href="#history" className="hover:underline">Activity history</a>
+          <a href="#actions" className="hover:underline">Menu actions (preview)</a>
+        </div>
+
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           <InfoCard
             icon={Terminal}
@@ -133,7 +139,7 @@ function DocsScriptsPage() {
         <section className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight">Expected output</h2>
           <p className="mt-3 text-muted-foreground">
-            Your script must print exactly one JSON object to stdout. Include at least one nonempty{" "}
+            Your script must print exactly one JSON object of at most 1 MiB to stdout. Include at least one nonempty{" "}
             <code className="rounded bg-[oklch(1_0_0_/_0.06)] px-1.5 py-0.5 font-mono text-xs">
               icon
             </code>{" "}
@@ -198,37 +204,7 @@ function DocsScriptsPage() {
           </ul>
         </section>
 
-        <section className="mt-16">
-          <h2 className="text-2xl font-semibold tracking-tight">Show details on click</h2>
-          <p className="mt-3 text-muted-foreground">
-            In HyperTray 1.1.0 or later, include a <code>menu</code> object to show extra
-            information when someone clicks the script monitor. The top-level <code>icon</code>
-            {" "}and <code>text</code> still control what appears in the menu bar.
-          </p>
-          <pre className="mt-5 overflow-x-auto rounded-xl border border-border bg-muted p-5 text-sm">
-            <code className="language-json">{`{
-  "icon": "check",
-  "text": "Ready",
-  "menu": {
-    "text": "The export completed.",
-    "items": [
-      {
-        "title": "report.csv",
-        "detail": "Available for review",
-        "icon": "file",
-        "timestamp": "2026-12-08T10:00:00Z"
-      }
-    ]
-  }
-}`}</code>
-          </pre>
-          <p className="mt-3 text-muted-foreground">
-            Both <code>menu.text</code> and <code>menu.items</code> are optional. HyperTray
-            shows up to 30 rows in the order supplied. Each row needs a <code>title</code> and
-            can include a <code>detail</code>, a Lucide <code>icon</code>, and an ISO 8601{" "}
-            <code>timestamp</code>. Recent timestamps display as relative time.
-          </p>
-        </section>
+        <ScriptMenuDocs />
 
         <section className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight">About icons</h2>

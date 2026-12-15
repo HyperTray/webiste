@@ -7,7 +7,9 @@ export const sitePages = {
 } as const;
 
 export const sitePageLastModified: Partial<Record<string, string>> = {
-  [sitePages.scripts]: "2026-12-08",
+  [sitePages.home]: "2026-12-16",
+  [sitePages.docs]: "2026-12-16",
+  [sitePages.scripts]: "2026-12-16",
   [sitePages.claudeCodexUsage]: "2026-12-08",
 };
 
