@@ -44,7 +44,7 @@ export function ScriptMenuPreview() {
             Show the last five backups, recent downloads or a log of changes in free disk space.
           </p>
           <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            <strong className="font-medium text-foreground">Actions (preview).</strong> Add buttons that run
+            <strong className="font-medium text-brand">New in 1.2.0</strong> · Add buttons that run
             local scripts you choose. Open the backup folder in Finder or check disk space on demand.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
@@ -52,7 +52,7 @@ export function ScriptMenuPreview() {
               Add a history list <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link to="/docs/scripts/" hash="actions" className="inline-flex items-center gap-1 hover:text-brand">
-              Preview actions <ArrowRight className="size-4" aria-hidden />
+              Set up menu actions <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
         </div>

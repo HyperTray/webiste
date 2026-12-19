@@ -35,7 +35,7 @@ function DocsIndex() {
             <p className="mt-2 text-sm text-muted-foreground">JSON output, Lucide icons, refresh intervals, timeouts and copyable Bash examples.</p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand">
               <Link to="/docs/scripts/" hash="history" className="hover:underline">Log recent events</Link>
-              <Link to="/docs/scripts/" hash="actions" className="hover:underline">Menu actions (preview)</Link>
+              <Link to="/docs/scripts/" hash="actions" className="hover:underline">Menu actions</Link>
             </div>
           </li>
           <li className="surface-card rounded-xl p-5">

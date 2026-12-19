@@ -103,7 +103,7 @@ export function ScriptMenuDocs() {
         <p className="mt-3 leading-relaxed text-muted-foreground">
           The screenshots show real CI runs from <code>astral-sh/uv</code>. Install GitHub CLI,
           sign in with <code>gh auth login</code> and download the{" "}
-          <a className="text-brand hover:underline" href={`${REPO_URL}/tree/f07bbb0bf738e0b3f9834196b1eea50ce23df998/examples/github-actions`}>three CI scripts</a>.
+          <a className="text-brand hover:underline" href={`${REPO_URL}/tree/v1.2.0/examples/github-actions`}>three CI scripts</a>.
           Choose <code>status.sh</code> as the monitor and set a 60-second interval.
           GitHub supplies the history. To track your own project, find the workflow ID with{" "}
           <code>gh workflow list -R OWNER/REPO</code> and change <code>repo</code> and <code>workflow</code> in all three files.
@@ -121,16 +121,15 @@ export function ScriptMenuDocs() {
       <section id="actions" className="mt-16 scroll-mt-8">
         <div className="grid items-center gap-6 md:grid-cols-[1fr_336px]">
           <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-brand">Preview</p>
+            <p className="text-xs font-medium uppercase tracking-widest text-brand">HyperTray 1.2.0 and later</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">Run a script from a menu button</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Add <code>menu.actions</code> to put buttons above the history or use them on their own.
               Each button starts a separate Bash file when clicked. The monitor keeps its usual schedule.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Actions require a build with <strong className="text-foreground">Menu actions</strong> in
-              Custom Script. HyperTray 1.1.0 supports history only.{" "}
-              <a className="text-brand hover:underline" href={`${REPO_URL}/pull/2`}>See the implementation</a>.
+              Choose a trusted script for each button in <strong className="text-foreground">Custom Script → Menu actions</strong>{" "}
+              or map its ID to a file in <code>automations.json</code>.
             </p>
           </div>
           <figure className="flex flex-col items-center gap-3">

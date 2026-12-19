@@ -16,13 +16,13 @@ export const Route = createFileRoute("/docs/scripts")({
       {
         name: "description",
         content:
-          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and preview trusted buttons with menu.actions.",
+          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and add buttons for trusted scripts with menu.actions.",
       },
       { property: "og:title", content: "Script API — HyperTray" },
       {
         property: "og:description",
         content:
-          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and preview trusted buttons with menu.actions.",
+          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and add buttons for trusted scripts with menu.actions.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: siteUrl("images/hypertray-share.png") },
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/docs/scripts")({
       {
         name: "twitter:description",
         content:
-          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and preview trusted buttons with menu.actions.",
+          "Build a HyperTray script monitor on macOS. Copy Bash examples, log recent events with menu.items and add buttons for trusted scripts with menu.actions.",
       },
       { name: "twitter:image", content: siteUrl("images/hypertray-share.png") },
     ],
@@ -115,7 +115,7 @@ function DocsScriptsPage() {
 
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand">
           <a href="#history" className="hover:underline">Activity history</a>
-          <a href="#actions" className="hover:underline">Menu actions (preview)</a>
+          <a href="#actions" className="hover:underline">Menu actions</a>
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">

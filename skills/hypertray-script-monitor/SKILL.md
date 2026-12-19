@@ -17,9 +17,9 @@ In HyperTray 1.1.0 or later, include `menu.text` or `menu.items` for click detai
 
 Each check replaces the rows. To show history, read an existing log or save a bounded set of samples in a private writable folder. Supply entries in display order, with optional `detail`, Lucide `icon` and ISO 8601 `timestamp`. Keep monitor output within 1 MiB.
 
-## Menu actions (preview)
+## Menu actions
 
-Only add buttons when requested and the installed build has **Menu actions**. HyperTray 1.1.0 supports history only. Use optional `menu.actions` with up to eight distinct entries such as `{"id":"disk","title":"Check free space"}`. IDs use 1–64 ASCII letters, digits, underscores or hyphens. Titles are required and limited to 60 characters.
+Only add buttons when requested and HyperTray 1.2.0 or later is installed. Use optional `menu.actions` with up to eight distinct entries such as `{"id":"disk","title":"Check free space"}`. IDs use 1–64 ASCII letters, digits, underscores or hyphens. Titles are required and limited to 60 characters.
 
 Bind each case-sensitive ID in the monitor’s saved `scriptActions` dictionary to an absolute path for a trusted local Bash file. The user can do this under **Custom Script → Menu actions**. Keep the files in a directory controlled by the user. Avoid symlinks. Never take commands, arguments or paths from output JSON.
 
