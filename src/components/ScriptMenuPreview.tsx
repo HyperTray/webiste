@@ -38,18 +38,18 @@ export function ScriptMenuPreview() {
       <div className="surface-card grid items-center gap-8 overflow-hidden rounded-2xl p-6 md:grid-cols-2 md:p-12">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">Script menus</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Did the build pass?</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Give your script a menu</h2>
           <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            See the latest GitHub Actions status in your menu bar. Click to check which branch is
-            building, when it started and how the previous runs went.
+            Your Bash script chooses what appears when you click its menu bar icon.
+            Show the last five backups, recent downloads or a log of changes in free disk space.
           </p>
           <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            <strong className="font-medium text-foreground">Actions preview.</strong> Open the last failed run
-            in your browser or copy a link to the newest run to share with your team.
+            <strong className="font-medium text-foreground">Actions (preview).</strong> Add buttons that run
+            local scripts you choose. Open the backup folder in Finder or check disk space on demand.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
             <Link to="/docs/scripts/" hash="history" className="inline-flex items-center gap-1 hover:text-brand">
-              Show build history <ArrowRight className="size-4" aria-hidden />
+              Add a history list <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link to="/docs/scripts/" hash="actions" className="inline-flex items-center gap-1 hover:text-brand">
               Preview actions <ArrowRight className="size-4" aria-hidden />
@@ -68,8 +68,13 @@ export function ScriptMenuPreview() {
               );
             })}
           </div>
-          <figure className="grid aspect-[336/291] w-full max-w-[336px] place-items-center" aria-live="polite">
-            <MenuImage view={view} />
+          <figure className="w-full max-w-[336px]" aria-live="polite">
+            <div className="grid aspect-[336/291] place-items-center">
+              <MenuImage view={view} />
+            </div>
+            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+              Example · GitHub Actions for astral-sh/uv
+            </figcaption>
           </figure>
         </div>
       </div>

@@ -51,14 +51,22 @@ export function ScriptMenuDocs() {
             <p className="text-xs font-medium uppercase tracking-widest text-brand">HyperTray 1.1.0 and later</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">Show a history of recent events</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              See whether CI passed, then click to compare branches. A monitor can show
-              an optional summary in <code>menu.text</code> and up to 30 rows in <code>menu.items</code>.
-              You can use either field on its own.
+              Any Script monitor can show a summary in <code>menu.text</code> and up to 30 rows
+              in <code>menu.items</code>. Use either field on its own or combine them. Each check
+              replaces the list with the rows your script returns, in the order you supply.
             </p>
           </div>
-          <div className="flex justify-center"><MenuImage view="history" /></div>
+          <figure className="flex flex-col items-center gap-3">
+            <MenuImage view="history" />
+            <figcaption className="text-sm text-muted-foreground">Example · GitHub Actions for astral-sh/uv</figcaption>
+          </figure>
         </div>
-        <pre className="mt-6 overflow-x-auto rounded-xl border border-border bg-muted p-5 text-sm">
+        <h3 className="mt-8 text-xl font-semibold">Example · GitHub Actions</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          This script gets the latest three builds from GitHub. You can use the same fields for
+          a local backup log, with the folder name as the title and the backup size as the detail.
+        </p>
+        <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-muted p-5 text-sm">
           <code className="language-json">{`{
   "menu": {
     "items": [
@@ -92,7 +100,6 @@ export function ScriptMenuDocs() {
           relative times for the past seven days and calendar dates for older entries. An invalid
           timestamp leaves the time label blank.
         </p>
-        <h3 className="mt-8 text-xl font-semibold">Follow GitHub Actions</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           The screenshots show real CI runs from <code>astral-sh/uv</code>. Install GitHub CLI,
           sign in with <code>gh auth login</code> and download the{" "}
@@ -103,8 +110,8 @@ export function ScriptMenuDocs() {
         </p>
         <h3 className="mt-8 text-xl font-semibold">Keep the last five disk readings</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">Each run replaces the list.</strong> Your script supplies the history
-          in display order. Save this example in a private, writable folder and select it in Custom Script.
+          If your data source only gives you the current value, save a few readings locally.
+          This example uses tools included with macOS. Save it in a private, writable folder and select it in Custom Script.
           It keeps five samples in <code>disk-history.tsv</code> beside the script, newest first. Set a
           30-second interval and reopen the menu after the second check. Delete the TSV file to reset the log.
         </p>
@@ -126,7 +133,10 @@ export function ScriptMenuDocs() {
               <a className="text-brand hover:underline" href={`${REPO_URL}/pull/2`}>See the implementation</a>.
             </p>
           </div>
-          <div className="flex justify-center"><MenuImage view="actions" /></div>
+          <figure className="flex flex-col items-center gap-3">
+            <MenuImage view="actions" />
+            <figcaption className="text-sm text-muted-foreground">Example · GitHub Actions for astral-sh/uv</figcaption>
+          </figure>
         </div>
         <h3 className="mt-8 text-xl font-semibold">Open a failed build or share a run</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
