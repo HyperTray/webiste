@@ -51,7 +51,7 @@ export function ScriptMenuDocs() {
             <p className="text-xs font-medium uppercase tracking-widest text-brand">HyperTray 1.1.0 and later</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">Show a history of recent events</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Put a short status in the menu bar and a log behind it. Click the monitor to see
+              See whether CI passed, then click to compare branches. A monitor can show
               an optional summary in <code>menu.text</code> and up to 30 rows in <code>menu.items</code>.
               You can use either field on its own.
             </p>
@@ -60,19 +60,30 @@ export function ScriptMenuDocs() {
         </div>
         <pre className="mt-6 overflow-x-auto rounded-xl border border-border bg-muted p-5 text-sm">
           <code className="language-json">{`{
-  "text": "2 runs",
   "menu": {
-    "text": "Recent exports",
     "items": [
       {
-        "title": "Sales report",
-        "detail": "sales.csv · 248 KB",
-        "icon": "file-spreadsheet",
-        "timestamp": "2026-12-15T11:55:00Z"
+        "detail": "main",
+        "icon": "clock",
+        "timestamp": "2026-12-19T20:07:01Z",
+        "title": "#57802 · Running"
       },
-      {"title": "Orders report", "detail": "orders.csv · 512 KB"}
-    ]
-  }
+      {
+        "detail": "charlie/pep440-max-order",
+        "icon": "circle-check",
+        "timestamp": "2026-12-19T20:01:44Z",
+        "title": "#57801 · Passed"
+      },
+      {
+        "detail": "charlie/wsl1-cache-hardlinks",
+        "icon": "circle-check",
+        "timestamp": "2026-12-19T20:00:50Z",
+        "title": "#57800 · Passed"
+      }
+    ],
+    "text": "Latest workflow runs"
+  },
+  "text": "Running"
 }`}</code>
         </pre>
         <p className="mt-4 leading-relaxed text-muted-foreground">
@@ -80,6 +91,15 @@ export function ScriptMenuDocs() {
           <code>icon</code> or an ISO 8601 <code>timestamp</code> with a time zone. HyperTray shows
           relative times for the past seven days and calendar dates for older entries. An invalid
           timestamp leaves the time label blank.
+        </p>
+        <h3 className="mt-8 text-xl font-semibold">Follow GitHub Actions</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          The screenshots show real CI runs from <code>astral-sh/uv</code>. Install GitHub CLI,
+          sign in with <code>gh auth login</code> and download the{" "}
+          <a className="text-brand hover:underline" href={`${REPO_URL}/tree/f07bbb0bf738e0b3f9834196b1eea50ce23df998/examples/github-actions`}>three CI scripts</a>.
+          Choose <code>status.sh</code> as the monitor and set a 60-second interval.
+          GitHub supplies the history. To track your own project, find the workflow ID with{" "}
+          <code>gh workflow list -R OWNER/REPO</code> and change <code>repo</code> and <code>workflow</code> in all three files.
         </p>
         <h3 className="mt-8 text-xl font-semibold">Keep the last five disk readings</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -108,6 +128,13 @@ export function ScriptMenuDocs() {
           </div>
           <div className="flex justify-center"><MenuImage view="actions" /></div>
         </div>
+        <h3 className="mt-8 text-xl font-semibold">Open a failed build or share a run</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          For the <a href="#history" className="text-brand hover:underline">GitHub Actions monitor</a>,
+          bind <code>failed</code> to <code>failed.sh</code> and <code>copy</code> to <code>copy.sh</code>.
+          The first button opens the most recent failure, even if it has dropped out of the list.
+          The second copies the newest run’s URL to your clipboard. Both check GitHub again when clicked.
+        </p>
         <h3 className="mt-8 text-xl font-semibold">Check free space on demand</h3>
         <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed text-muted-foreground">
           <li>Save both files below. Choose <code>status.sh</code> as the scheduled monitor.</li>
