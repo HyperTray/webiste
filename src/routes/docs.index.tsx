@@ -32,7 +32,11 @@ function DocsIndex() {
             <Link to="/docs/scripts/" className="inline-flex items-center gap-2 font-semibold hover:underline">
               Script API <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <p className="mt-2 text-sm text-muted-foreground">JSON output, Lucide icons, refresh intervals, timeouts, and copyable Bash examples.</p>
+            <p className="mt-2 text-sm text-muted-foreground">JSON output, Lucide icons, refresh intervals, timeouts and copyable Bash examples.</p>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand">
+              <Link to="/docs/scripts/" hash="history" className="hover:underline">Log recent events</Link>
+              <Link to="/docs/scripts/" hash="actions" className="hover:underline">Menu actions (preview)</Link>
+            </div>
           </li>
           <li className="surface-card rounded-xl p-5">
             <Link to="/docs/claude-codex-usage/" className="inline-flex items-center gap-2 font-semibold hover:underline">

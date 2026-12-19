@@ -17,6 +17,7 @@ import {
   ClipboardCopy,
   ShieldCheck,
 } from "lucide-react";
+import { ScriptMenuPreview } from "@/components/ScriptMenuPreview";
 import { ScriptTabs } from "@/components/ScriptTabs";
 import { CopyPromptButton } from "@/components/CopyPromptButton";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -92,7 +93,7 @@ const features = [
     icon: Terminal,
     title: "Script",
     tag: "Bash",
-    desc: "Runs a local Bash script on a schedule and displays its short JSON output: text, icon and color.",
+    desc: "Show a status from a local Bash script. Click it to see recent events with icons, details and timestamps.",
   },
 ];
 
@@ -332,8 +333,8 @@ function Landing() {
               </span>
             </h2>
             <p className="mt-4 max-w-md text-muted-foreground">
-              Point HyperTray at a local Bash script. It runs every 30 seconds or more, must finish
-              in five seconds, and prints one JSON object with text, icon or icon_color.
+              Choose a local Bash script and an interval of at least 30 seconds. The script has
+              five seconds to print one JSON object with text, an icon or both.
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               <Step n={1}>Write a Bash script that prints JSON, like the UTC clock.</Step>
@@ -354,6 +355,8 @@ function Landing() {
           <ScriptTabs />
         </div>
       </section>
+
+      <ScriptMenuPreview />
 
       {/* Setup prompt workflow */}
       <section id="assistant" className="relative z-10 mx-auto max-w-6xl px-6 py-24">
