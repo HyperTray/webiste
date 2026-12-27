@@ -29,10 +29,10 @@ export async function fetchLatestRelease(token?: string): Promise<HyperTrayRelea
 
   const release: GitHubRelease = await response.json();
   const version = release.tag_name.replace(/^v/, "");
-  const name = `HyperTray-${version}.zip`;
+  const name = `HyperTray-${version}.dmg`;
   const downloadUrl = `${REPO_URL}/releases/download/${encodeURIComponent(release.tag_name)}/${name}`;
   if (!release.assets.some((asset) => asset.name === name && asset.browser_download_url === downloadUrl)) {
-    throw new Error(`GitHub release ${release.tag_name} is missing the HyperTray ZIP`);
+    throw new Error(`GitHub release ${release.tag_name} is missing the HyperTray DMG`);
   }
 
   return { version, downloadUrl };

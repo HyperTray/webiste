@@ -50,7 +50,7 @@ The Mac’s built-in `date` command fills in the week number wherever it sees `%
 
 ## Put it in the menu bar
 
-1. Install [HyperTray 1.1.0 or later](https://github.com/HyperTray/hypertray/releases/latest) on macOS 13 or later. Open the app and choose Custom Script.
+1. Install [HyperTray 1.1.0 or later](https://github.com/HyperTray/hypertray/releases/latest) on an Apple silicon Mac running macOS 13 or later. Open the app and choose Custom Script.
 2. Name the monitor `Week number`. Next to Script path, click Choose. Press Shift-Command-H to open your home folder and select `week.sh`.
 3. Set Run every to `300` seconds, leave Enabled on and click Save.
 

@@ -12,13 +12,13 @@ You switch your desk monitor from a work laptop to your Mac. The desktop appears
 
 Some displays let you switch the picture and the USB ports separately. A webcam plugged into the display can stay connected to the other computer. You can catch that before the call with a menu bar icon that changes color when your Mac sees the external camera.
 
-For a one-time check, [look up the camera in System Information](/guides/list-usb-devices-mac/). To keep an eye on the connection, use our free app, [HyperTray](/), on macOS 13 or later. It checks the USB device list without opening a video stream.
+For a one-time check, [look up the camera in System Information](/guides/list-usb-devices-mac/). To keep an eye on the connection, use our free app, [HyperTray](/), on an Apple silicon Mac running macOS 13 or later. It checks the USB device list without opening a video stream.
 
 ## Give the camera its own icon
 
 Connect the webcam to your usual port. If you share peripherals through a KVM switch, eject any drives on the switch before changing computers. Then point its USB connection at the Mac. The camera needs to appear in the list once so you can select it.
 
-1. Download the ZIP from [HyperTray releases](https://github.com/HyperTray/hypertray/releases/latest), unzip it, and move HyperTray to Applications. Open the app.
+1. Download the DMG from [HyperTray releases](https://github.com/HyperTray/hypertray/releases/latest), open it, and drag HyperTray to Applications. Open the app.
 2. Under “Create a new automation,” choose USB Device Monitor. Name it “Call Setup.”
 3. Click Choose icon and search for `webcam`. Pick an On color and an Off color you can tell apart against your menu bar. This example uses green and gray.
 4. Scroll to Available USB Devices. Select the camera itself. If the list only shows the hub, wait a few seconds or click Scan USB Devices.

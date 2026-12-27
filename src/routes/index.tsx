@@ -55,7 +55,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           name: "HyperTray",
-          operatingSystem: "macOS 13 or later",
+          operatingSystem: "macOS 13 or later (Apple silicon only)",
           applicationCategory: "UtilitiesApplication",
           softwareVersion: releaseAtBuild.version,
           license: LICENSE_URL,
@@ -167,7 +167,7 @@ function Landing() {
             href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
-            Download <Download className="h-3.5 w-3.5" />
+            DMG · Apple silicon <Download className="h-3.5 w-3.5" />
           </a>
         </nav>
       </header>
@@ -183,7 +183,7 @@ function Landing() {
           className="mx-auto inline-flex items-center gap-2 rounded-full border border-border bg-[oklch(1_0_0_/_0.04)] px-3 py-1 text-xs text-muted-foreground backdrop-blur transition hover:text-foreground"
         >
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_8px_var(--brand)]" />
-          v{release.version} · Free & open source · macOS 13+
+          v{release.version} · Free & open source · Apple silicon only · macOS 13+
         </a>
 
         <h1 className="mx-auto mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
@@ -208,7 +208,7 @@ function Landing() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href={release.downloadUrl} className={btnPrimary}>
-            <Download className="h-4 w-4" /> Download for macOS
+            <Download className="h-4 w-4" /> Download DMG for Apple silicon
           </a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
             <Github className="h-4 w-4" /> View on GitHub
@@ -218,7 +218,7 @@ function Landing() {
           </a>
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          Requires macOS 13 or later ·{" "}
+          Requires Apple silicon and macOS 13 or later. Intel Macs aren’t supported. ·{" "}
           <a
             href={LICENSE_URL}
             target="_blank"
@@ -463,22 +463,22 @@ function Landing() {
           <ol className="mx-auto mt-6 max-w-md space-y-2 text-left text-sm">
             <Step n={1}>
               Download{" "}
-              <code className="font-mono text-xs text-foreground">HyperTray ZIP</code> from
+              <code className="font-mono text-xs text-foreground">HyperTray DMG</code> from
               GitHub Releases.
             </Step>
-            <Step n={2}>Unzip it.</Step>
-            <Step n={3}>Move HyperTray to your Applications folder and open it.</Step>
+            <Step n={2}>Open the DMG and drag HyperTray to Applications.</Step>
+            <Step n={3}>Open HyperTray from Applications.</Step>
           </ol>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href={release.downloadUrl} className={btnPrimary}>
-              <Download className="h-4 w-4" /> Download for macOS
+              <Download className="h-4 w-4" /> Download DMG for Apple silicon
             </a>
             <a href={REPO_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
               <Github className="h-4 w-4" /> View on GitHub
             </a>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Free · macOS 13+ ·{" "}
+            Free · Apple silicon only · macOS 13+ ·{" "}
             <a
               href={LICENSE_URL}
               target="_blank"

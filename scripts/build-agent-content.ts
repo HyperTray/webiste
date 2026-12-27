@@ -113,7 +113,7 @@ const guidePages = pages.filter(({ path }) => path.startsWith("/guides/") && pat
 const corePages = pages.filter((page) => !guidePages.includes(page));
 const index = [
   "# HyperTray",
-  "> HyperTray is a free, open-source app for macOS 13 or later. It monitors USB connections, website availability, ping latency, and local script output in the Mac menu bar.",
+  "> HyperTray is a free, open-source app for Apple silicon Macs running macOS 13 or later. Intel Macs are unsupported. It monitors USB connections, website availability, ping latency, and local script output in the Mac menu bar.",
   "HyperTray is maintained by Alik Khilazhev. The Markdown pages below include links to their canonical HTML sources.",
   ["## Product and documentation", ...corePages.map(entry)].join("\n"),
   ...(guidePages.length ? [["## Guides", ...guidePages.map(entry)].join("\n")] : []),

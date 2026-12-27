@@ -197,7 +197,7 @@ function ClaudeCodexGuidePage() {
             href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
-            Download <ArrowRight className="h-3.5 w-3.5" />
+            DMG · Apple silicon <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </nav>
       </header>
@@ -309,7 +309,7 @@ function ClaudeCodexGuidePage() {
         <section className="mt-14">
           <h2 className="text-2xl font-semibold tracking-tight">Putting it together</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
-            <li>Download HyperTray from GitHub Releases, unzip it, and move it to Applications.</li>
+            <li>On an Apple silicon Mac running macOS 13 or later, open the DMG and drag HyperTray to Applications.</li>
             <li>
               Save one of the scripts above as a Bash file, e.g.{" "}
               <code className="font-mono text-xs">~/HyperTrayScripts/claude.sh</code>, starting with{" "}
@@ -338,7 +338,7 @@ function ClaudeCodexGuidePage() {
             href={release.downloadUrl}
             className="mt-8 inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
           >
-            Download HyperTray — it&rsquo;s free <ArrowRight className="h-4 w-4" />
+            Download DMG for Apple silicon <ArrowRight className="h-4 w-4" />
           </a>
         </section>
       </main>

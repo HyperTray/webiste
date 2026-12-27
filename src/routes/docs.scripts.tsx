@@ -91,7 +91,7 @@ function DocsScriptsPage() {
             href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
-            Download <ArrowRight className="h-3.5 w-3.5" />
+            DMG · Apple silicon <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </nav>
       </header>
