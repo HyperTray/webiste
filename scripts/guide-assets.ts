@@ -5,7 +5,7 @@ import type { Guide } from "../src/lib/guides.ts";
 
 const types: Record<string, string> = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
-  gif: "image/gif", avif: "image/avif", txt: "text/plain; charset=utf-8",
+  gif: "image/gif", avif: "image/avif", txt: "text/plain; charset=utf-8", sh: "application/x-sh",
 };
 
 export interface GuideImage {

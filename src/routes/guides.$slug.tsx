@@ -98,7 +98,8 @@ function GuideArticle() {
                   const slug = href.slice(prefix.length).split(/[/?#]/)[0];
                   if (slug && !guides.some((item) => item.slug === slug)) return <>{children}</>;
                 }
-                return <a href={href} {...props}>{children}</a>;
+                const scriptDownload = href?.startsWith(publicAsset("images/guides/")) && href.endsWith(".sh");
+                return <a href={href} {...props} download={scriptDownload || undefined}>{children}</a>;
               },
             }}
             urlTransform={(url) => {
