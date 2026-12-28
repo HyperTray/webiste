@@ -19,8 +19,8 @@ For a one-time check, [look up the camera in System Information](/guides/list-us
 Connect the webcam to your usual port. If you share peripherals through a KVM switch, eject any drives on the switch before changing computers. Then point its USB connection at the Mac. The camera needs to appear in the list once so you can select it.
 
 1. Download the DMG from [HyperTray releases](https://github.com/HyperTray/hypertray/releases/latest), open it, and drag HyperTray to Applications. Open the app.
-2. Under “Create a new automation,” choose USB Device Monitor. Name it “Call Setup.”
-3. Click Choose icon and search for `webcam`. Pick an On color and an Off color you can tell apart against your menu bar. This example uses green and gray.
+2. Under “New Automation,” choose USB Device Monitor. Name it “Call Setup.”
+3. Click Choose Icon and search for `camera`. Pick an On color and an Off color you can tell apart against your menu bar. This example uses green and gray.
 4. Scroll to Available USB Devices. Select the camera itself. If the list only shows the hub, wait a few seconds or click Scan USB Devices.
 5. Check that the camera appears under Monitored Devices. Leave Enabled on and click Save.
 

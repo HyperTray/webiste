@@ -24,6 +24,10 @@ Open Calendar → Settings → Advanced and select [Show week numbers](https://s
 
 To keep the number visible even when Calendar is closed, run a shell script in our free app, [HyperTray](/). The script reads the date from your Mac. It runs offline and needs no access to your calendar events.
 
+## Use the plugin instead
+
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [ISO week number](/plugins/#week). It shows the same calendar icon and week number. Use the script below to customize the label. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
 ## Write the script
 
 In your code editor, create a file called `week.sh` in your home folder. Or open Terminal and run `nano "$HOME/week.sh"`.
@@ -56,7 +60,7 @@ The Mac’s built-in `date` command fills in the week number wherever it sees `%
 
 ![HyperTray’s Week number monitor shows W50 and runs week.sh every 300 seconds.](/images/guides/custom-menu-bar-icon/week-settings.png)
 
-*Choose the copy of week.sh you saved. The screenshot uses a temporary folder.*
+*Choose the copy of week.sh you saved. The screenshot uses an example account.*
 
 Leave HyperTray running. The number changes on Monday, within five minutes of midnight if your Mac is awake. You can close Terminal. HyperTray runs the script with Bash, so you don’t need to make the file executable.
 

@@ -3,6 +3,7 @@ import { Clock, Cloud, Bitcoin, Sun, MailPlus, GitPullRequest, Coins } from "luc
 export type ScriptExample = {
   id: string;
   label: string;
+  plugin: string;
   code: string;
   icon: typeof Cloud;
   result: string;
@@ -13,6 +14,7 @@ export type ScriptExample = {
 export const scriptExamples: ScriptExample[] = [
   {
     id: "utc",
+    plugin: "clock",
     label: "UTC clock",
     icon: Clock,
     iconColor: "oklch(0.78 0.18 155)",
@@ -26,6 +28,7 @@ echo "{\\"text\\": \\"UTC $time\\", \\"icon\\": \\"clock\\"}"`,
   },
   {
     id: "btc",
+    plugin: "btc",
     label: "Bitcoin",
     icon: Bitcoin,
     iconColor: "oklch(0.82 0.16 70)",
@@ -39,6 +42,7 @@ echo "{\\"text\\": \\"$price\\", \\"icon\\": \\"bitcoin\\"}"`,
   },
   {
     id: "mail",
+    plugin: "gmail",
     label: "Unread mail",
     icon: MailPlus,
     iconColor: "oklch(0.78 0.15 25)",
@@ -46,14 +50,15 @@ echo "{\\"text\\": \\"$price\\", \\"icon\\": \\"bitcoin\\"}"`,
     interval: "every 2 min",
     code: `# Unread Gmail count via Google Workspace CLI
 # https://github.com/googleworkspace/cli
-count=$(google workspace gmail messages list \\
-  --query "is:unread in:inbox" \\
-  --format json | jq 'length')
+count=$(gws gmail users labels get \\
+  --params '{"userId":"me","id":"INBOX"}' \\
+  | jq -er '.messagesUnread | numbers')
 
 echo "{\\"text\\": \\"$count\\", \\"icon\\": \\"mail-plus\\"}"`,
   },
   {
     id: "prs",
+    plugin: "reviews",
     label: "Open PRs",
     icon: GitPullRequest,
     iconColor: "oklch(0.78 0.15 145)",
@@ -69,6 +74,7 @@ echo "{\\"text\\": \\"$count\\", \\"icon\\": \\"git-pull-request\\"}"`,
   },
   {
     id: "ccusage",
+    plugin: "usage",
     label: "Claude spend",
     icon: Coins,
     iconColor: "oklch(0.82 0.16 85)",
@@ -84,6 +90,7 @@ echo "{\\"text\\": \\"$cost\\", \\"icon\\": \\"coins\\"}"`,
   },
   {
     id: "weather",
+    plugin: "weather",
     label: "Weather",
     icon: Sun,
     iconColor: "oklch(0.78 0.17 55)",

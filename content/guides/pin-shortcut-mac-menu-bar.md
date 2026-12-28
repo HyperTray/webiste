@@ -30,6 +30,10 @@ If you want a text label like `Calendar` in the bar, you can add a button for th
 /usr/bin/shortcuts run "Open Calendar"
 ```
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [Run a shortcut](/plugins/#shortcut). Enter the exact name of a shortcut you trust and a short menu bar label. The plugin needs `jq`. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 Save [status.sh](/images/guides/pin-shortcut-mac-menu-bar/status.sh) and [calendar.sh](/images/guides/pin-shortcut-mac-menu-bar/calendar.sh) together in a folder you own. The first file supplies the menu label. The second runs the command above when you click. If your shortcut has another name, edit the quoted name in `calendar.sh` and the labels in `status.sh`.
 
 In HyperTray 1.2.0 or later, choose **Custom Script**, name the monitor `Calendar` and select `status.sh` as its script path. Under Menu actions, enter `calendar`, click Choose script and select `calendar.sh`. Save. Click **Calendar** in the menu bar and choose **Open Calendar**.

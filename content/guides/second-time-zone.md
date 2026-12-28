@@ -26,6 +26,10 @@ For quicker access, click the date in the menu bar, scroll down and choose Edit 
 
 ## Keep UTC visible beside local time
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [World clock](/plugins/#clock). Leave both settings at `UTC`, or enter `America/New_York` as the time zone and `NYC` as the label. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 For the extra clock in the first screenshot, I used a Custom Script in [HyperTray](/). The script asks the Mac for UTC once per run. It works offline. Both the short label and the date in the menu come from that same reading, so they agree even at midnight.
 
 Save the following line as `utc.sh` in your home folder using a code editor. In Terminal, you can open the file with `nano "$HOME/utc.sh"` and save with Control-O, Return, Control-X.
@@ -40,7 +44,7 @@ TZ=UTC LC_ALL=C /bin/date '+{"icon":"clock","text":"%H:%M UTC","menu":{"text":"%
 
 ![HyperTray’s Custom Script editor with utc.sh selected and Run every set to 30 seconds.](/images/guides/second-time-zone/utc-settings.png)
 
-*Your path will point to your home folder. I used a temporary folder for the screenshot.*
+*Your path will point to your home folder. The screenshot uses an example account.*
 
 Click the UTC clock to see the day and date. In the example above, the menu reads “Monday, 07 Dec 2026 at 23:40 UTC.” To move it closer to the Mac clock, [hold Command and drag the icon](/guides/rearrange-mac-menu-bar-icons/).
 

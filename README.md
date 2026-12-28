@@ -19,6 +19,8 @@ Select **GitHub Actions** under **Settings → Pages → Build and deployment �
 
 The workflow uses the GitHub Pages URL for asset paths and canonical links and publishes `dist/client/`.
 
+To preview unpublished plugin metadata, set `HYPERTRAY_PLUGIN_CATALOG=../hypertray-plugins/catalog.json` when running the dev server or build. Without this variable, the site reads the public catalog.
+
 ## Review guides locally
 
 Run `npm run dev:guides` with Node.js 24 and open `/guides/` at the loopback address printed by Vite. This uses the normal site layout. Drafts and scheduled guides appear first, in planned publication order. Restart the server after editing Markdown or adding assets.

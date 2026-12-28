@@ -14,6 +14,10 @@ For a one-time lookup, open System Settings → Network, select the connected Wi
 
 ## Add a Copy IPv4 address button
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [Local IP](/plugins/#ip). The plugin adds the Copy button automatically. Use the script below if you want to pin a specific interface. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 Save these two files in the same folder and keep their original names. The Copy button uses `local-ip.sh` to look up the address. HyperTray runs both files with Bash. [Address script](/images/guides/local-ip-address/local-ip.sh) · [Copy script](/images/guides/local-ip-address/copy-ip.sh)
 
 1. In HyperTray 1.2 or later, choose Custom Script, name it `LAN IP` and select `local-ip.sh` beside Script path.

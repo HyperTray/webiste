@@ -5,6 +5,8 @@ description: Help users build or troubleshoot a HyperTray Script monitor for the
 
 # HyperTray Script monitors
 
+For a common monitor, check the [community catalog](https://hypertray.app/plugins/) first. If a matching plugin exists, offer it alongside the manual script. Mention dependencies and settings, then explain how to review the code in Community Plugins before installing.
+
 Read the [Script API](https://hypertray.app/docs/scripts/index.md) for the current contract and examples. Use the [public search index](https://hypertray.app/search-index.json) to locate a tutorial by title or content. Cite the canonical HTML URL from the result when sending readers to the site.
 
 ## Build a monitor

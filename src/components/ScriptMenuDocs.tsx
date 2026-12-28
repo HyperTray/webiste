@@ -1,3 +1,4 @@
+import { publicAsset } from "@/lib/site-url";
 import { useState } from "react";
 import { Copy } from "lucide-react";
 import { MenuImage } from "./ScriptMenuPreview";
@@ -111,7 +112,8 @@ export function ScriptMenuDocs() {
         <h3 className="mt-8 text-xl font-semibold">Keep the last five disk readings</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           If your data source only gives you the current value, save a few readings locally.
-          This example uses tools included with macOS. Save it in a private, writable folder and select it in Custom Script.
+          In HyperTray 1.3+, install <a className="text-brand" href={publicAsset("plugins/#history")}>Disk history</a> from Community Plugins to skip the file setup.
+          For the manual version, use the script below. Save it in a private, writable folder and select it in Custom Script.
           It keeps five samples in <code>disk-history.tsv</code> beside the script, newest first. Set a
           30-second interval and reopen the menu after the second check. Delete the TSV file to reset the log.
         </p>
@@ -139,6 +141,8 @@ export function ScriptMenuDocs() {
         </div>
         <h3 className="mt-8 text-xl font-semibold">Open a failed build or share a run</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">
+          For both buttons without copying files, open Community Plugins and choose{" "}
+          <a className="text-brand" href={publicAsset("plugins/#ci")}>GitHub Actions</a>. For a custom setup, follow the steps below.{" "}
           For the <a href="#history" className="text-brand hover:underline">GitHub Actions monitor</a>,
           bind <code>failed</code> to <code>failed.sh</code> and <code>copy</code> to <code>copy.sh</code>.
           The first button opens the most recent failure, even if it has dropped out of the list.

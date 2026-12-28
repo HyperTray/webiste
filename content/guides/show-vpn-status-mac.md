@@ -20,13 +20,17 @@ Click the VPN icon and choose the connection you want. Select **Show Time Connec
 
 For example, you might have a work profile for an internal site and another for home. A short label dedicated to the work profile saves you from opening the VPN list each time.
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [VPN status](/plugins/#vpn). Run `scutil --nc list` and paste your profile’s UUID into **Service UUID**. The plugin checks once a minute. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 1. In Terminal, run `scutil --nc list`. Find the row for your profile and copy the UUID, the long identifier with hyphens before the service type and name. If your provider’s connection is absent, use its own status menu.
 2. Save the [VPN status script](/images/guides/show-vpn-status-mac/vpn-state.sh) into a folder you own. In a code editor, replace `PASTE-UUID-HERE` with that ID, keeping the quotes.
 3. In HyperTray, create a Custom Script monitor named `VPN status`. Choose the saved file under Script path, set Run every to `30` seconds and click Save.
 
 ![HyperTray shows Disconnected for the selected VPN profile.](/images/guides/show-vpn-status-mac/menu.png)
 
-*This Mac had a configured profile that was disconnected. Other profiles can be connected at the same time.*
+*The example shows one disconnected profile. Other profiles can be connected at the same time.*
 
 The menu bar label changes from `VPN off` to `VPN on` when the selected service reports Connected. It can briefly show Joining or Leaving if a scheduled check catches a transition. A question mark means the script couldn’t read the profile. If you replaced your VPN configuration, copy its new UUID from the list.
 

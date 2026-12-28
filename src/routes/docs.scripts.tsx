@@ -245,7 +245,7 @@ function DocsScriptsPage() {
         <section className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight">Quick start: UTC clock</h2>
           <p className="mt-3 text-muted-foreground">
-            The script from the demo video. Save it as{" "}
+            For the same clock without a script file, open Community Plugins and choose <a className="text-brand" href={publicAsset("plugins/#clock")}>World clock</a> with the UTC defaults. To use the script from the video, save it as{" "}
             <code className="font-mono text-xs">~/HyperTrayScripts/utc.sh</code>, add a Script
             monitor, and pick the file.
           </p>
@@ -287,7 +287,7 @@ echo "{\\"text\\":\\"UTC $time\\",\\"icon\\":\\"clock\\"}"`}</code>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             Copy the prompt below into Codex, Claude Code or another coding assistant. It contains
             the full output contract and asks what the script should show. To have an assistant also
-            edit automations.json for you, use “Copy setup prompt” inside HyperTray.
+            edit automations.json for you, use “Copy Setup Prompt” inside HyperTray.
           </p>
           <CopyPromptButton />
         </section>

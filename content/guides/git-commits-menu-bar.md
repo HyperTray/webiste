@@ -16,6 +16,10 @@ You’ve fixed a CSV export on `main`. Meanwhile, a teammate has pushed new expo
 
 ## Add the commit list to HyperTray
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [Git commits](/plugins/#git). Enter the absolute path of your checkout, such as `/Users/sam/Projects/atlas`. You’ll need Git. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 1. Download [commits.sh](/images/guides/git-commits-menu-bar/commits.sh) and open it in a code editor. Change `repo="$HOME/Projects/atlas"` to the path of your checkout. If you have several worktrees, choose the one you want to follow.
 2. In HyperTray 1.1 or later, add a **Custom Script** monitor. Name it after the project, choose `commits.sh` for Script path and set Run every to 30 seconds. Save and click the commit hash in the menu bar.
 

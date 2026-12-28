@@ -22,7 +22,7 @@ For a check that goes out over the internet, try [Cloudflare’s 1.1.1.1](https:
 
 ## Put the number in the menu bar
 
-1. Open [HyperTray](/) and choose Ping / Latency. Give it a name that identifies the host, such as `Router` or `Cloudflare`.
+1. Open [HyperTray](/) and choose Ping & Latency. Give it a name that identifies the host, such as `Router` or `Cloudflare`.
 2. Enter your chosen address in Host. The example uses `1.1.1.1`. For a hostname, enter just the name, such as `example.com`.
 3. Choose Show ms under Mode, leave Enabled on and click Save.
 
@@ -30,7 +30,7 @@ After the first reply, the menu bar shows the round-trip time in milliseconds. C
 
 ![HyperTray monitoring 1.1.1.1 in Show ms mode. The graph shows a 13 ms peak and a current reading of 4 ms.](/images/guides/ping-mac-menu-bar/latency.png)
 
-*The latest reply took 4 ms. Max still shows the earlier 13 ms peak. The empty space on the left is from before I started this monitor.*
+*The latest reply took 4 ms. Max still shows the earlier 13 ms peak. The empty space on the left is from before the first sample.*
 
 In HyperTray 1.1.0 a new ping monitor checks every 15 seconds. A brief freeze can fall between checks. The graph keeps the last 15 minutes, and the summary uses the replies it received. If the bar shows a dash, Now can still show the last successful reading.
 

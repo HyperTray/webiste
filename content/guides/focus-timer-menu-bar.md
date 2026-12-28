@@ -12,6 +12,10 @@ Click **Start 25 minutes** before you sit down to work. A countdown appears besi
 
 ## Set up the timer in HyperTray
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [Focus timer](/plugins/#focus). Both timer buttons are included. Skip ahead to **Start a session** after installing. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 Download these three Bash scripts to a folder such as `~/HyperTrayScripts/focus`.
 
 | Download | What it does |

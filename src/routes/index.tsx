@@ -331,22 +331,22 @@ function Landing() {
           <figure className="space-y-4">
             <img
               src={publicAsset("images/hypertray-settings.png")}
-              width={1650}
-              height={1030}
+              width={2100}
+              height={1480}
               loading="lazy"
-              alt="HyperTray window with a sidebar of automations and the Create a new automation screen offering USB Device Monitor, Ping/Latency, Uptime Monitor and Custom Script"
+              alt="HyperTray window with a sidebar of automations and the New Automation screen offering USB Device Monitor, Ping & Latency, Uptime Monitor and Custom Script"
               className="w-full rounded-xl border border-border shadow-[var(--shadow-soft)]"
             />
             <img
               src={publicAsset("images/hypertray-menu-bar.png")}
-              width={418}
+              width={410}
               height={60}
               loading="lazy"
               alt="macOS menu bar with HyperTray items: a 25 min timer, 21 °C weather and a USB webcam icon"
               className="mx-auto w-full max-w-sm rounded-lg border border-border"
             />
             <figcaption className="text-center text-xs text-muted-foreground">
-              Screenshots of HyperTray 1.0 on macOS
+              HyperTray on macOS with example monitors
             </figcaption>
           </figure>
         </div>
@@ -397,7 +397,7 @@ function Landing() {
           <div className="grid gap-10 md:grid-cols-2 md:items-center">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                Copy setup prompt
+                Copy Setup Prompt
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
                 <span className="text-gradient">Let your coding assistant do the setup.</span>
@@ -411,7 +411,7 @@ function Landing() {
               {[
                 {
                   icon: ClipboardCopy,
-                  t: "Click “Copy setup prompt” in HyperTray. It copies instructions describing automations.json and the script format.",
+                  t: "Click “Copy Setup Prompt” in HyperTray. It copies instructions describing automations.json and the script format.",
                 },
                 {
                   icon: Terminal,

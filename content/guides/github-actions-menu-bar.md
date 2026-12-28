@@ -18,6 +18,10 @@ A green build on `main` can arrive while you’re looking into a failed pull req
 
 Install GitHub CLI if you need it. In Terminal, run `gh auth login` if you haven’t signed in. Your account needs access to the repository’s Actions runs. [Get GitHub CLI](https://cli.github.com/)
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [GitHub Actions](/plugins/#ci). Enter the repository and workflow filename. The plugin checks every five minutes and includes buttons to open the latest failure and copy the newest run’s URL. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 Download the two files into one folder and keep their names. HyperTray runs them with Bash. The first fetches the runs on a timer. The second runs when you click the button. [ci.sh](/images/guides/github-actions-menu-bar/ci.sh) and [open-failure.sh](/images/guides/github-actions-menu-bar/open-failure.sh)
 
 As supplied, they watch `build.yml` in `HyperTray/hypertray`. To follow your project, open `ci.sh` in a code editor. Set `repo` to your repository and `workflow` to a workflow filename from its `.github/workflows/` directory. A numeric workflow ID works too. To find it, substitute your repository in this command.

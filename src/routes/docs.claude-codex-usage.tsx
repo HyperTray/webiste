@@ -307,7 +307,16 @@ function ClaudeCodexGuidePage() {
         </section>
 
         <section className="mt-14">
-          <h2 className="text-2xl font-semibold tracking-tight">Putting it together</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Install the plugin or use a custom script</h2>
+          <p className="mt-3 text-muted-foreground">
+            In HyperTray 1.3+, open Community Plugins and select{" "}
+            <a className="text-brand hover:underline" href={publicAsset("plugins/#usage")}>Claude Code and Codex usage</a>.
+            Choose <code>claude</code> or <code>codex</code> for estimated daily cost, or <code>tokens</code> for
+            the active Claude block as a percentage of your personal target. Install <code>jq</code> and
+            make <code>ccusage</code> or <code>ccusage-codex</code> available on HyperTray’s PATH first.
+            Review the files before choosing Install &amp; Run.
+          </p>
+          <h3 className="mt-6 font-semibold">Manual setup</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
             <li>On an Apple silicon Mac running macOS 13 or later, open the DMG and drag HyperTray to Applications.</li>
             <li>
@@ -325,7 +334,7 @@ function ClaudeCodexGuidePage() {
             </li>
           </ol>
           <p className="mt-4 text-muted-foreground">
-            Prefer an assistant? Click &ldquo;Copy setup prompt&rdquo; in HyperTray, paste it into
+            Prefer an assistant? Click &ldquo;Copy Setup Prompt&rdquo; in HyperTray, paste it into
             Codex or Claude Code with &ldquo;show my Claude Code usage as a percentage of my
             plan&rdquo;, and review the file changes it makes. For the full output contract — JSON
             fields, the 5-second limit, icon names — see the{" "}

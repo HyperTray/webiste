@@ -14,7 +14,7 @@ const views = {
     title: "Actions",
     icon: MousePointerClick,
     height: 291,
-    alt: "GitHub Actions menu showing a copied run link and a button to open the latest failure",
+    alt: "GitHub Actions menu showing a button to copy the latest run link and a button to open the latest failure",
   },
 };
 

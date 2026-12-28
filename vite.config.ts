@@ -8,7 +8,7 @@ import { searchPagePath } from "./src/lib/agent-paths.ts";
 import { guideAssets } from "./scripts/guide-assets.ts";
 import { readGuides } from "./scripts/read-guides.ts";
 import { guidePath, sitePages } from "./src/lib/site-pages.ts";
-import { fetchPlugins } from "./scripts/plugin-catalog.ts";
+import { fetchPlugins, summarizeCatalog } from "./scripts/plugin-catalog.ts";
 import { fetchLatestRelease } from "./src/lib/github-release.ts";
 
 const site = new URL(process.env.SITE_URL || "https://hypertray.app/");
@@ -18,7 +18,11 @@ export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
   const directory = new URL("./content/guides/", import.meta.url);
   const previewDrafts = command === "serve" && mode === "drafts";
   const guides = readGuides(directory, previewDrafts);
-  const [release, plugins] = await Promise.all([fetchLatestRelease(process.env.GITHUB_TOKEN), fetchPlugins()]);
+  const catalog = process.env.HYPERTRAY_PLUGIN_CATALOG;
+  const [release, plugins] = await Promise.all([
+    fetchLatestRelease(process.env.GITHUB_TOKEN),
+    catalog ? summarizeCatalog(JSON.parse(readFileSync(catalog, "utf8"))) : fetchPlugins(),
+  ]);
   return {
     base: command === "build" ? site.pathname : "/",
     define: {

@@ -12,6 +12,10 @@ If your Mac slows down during a video export, a CPU percentage beside the clock 
 
 ## Put CPU usage beside the clock
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [CPU activity](/plugins/#cpu). It requires Perl and includes the **Open Activity Monitor** button. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 1. Download [top-processes.sh](/images/guides/cpu-processes-menu-bar/top-processes.sh) and keep it in a folder such as `~/HyperTrayScripts`. In HyperTray 1.2 or later, add a Custom Script monitor, name it `CPU usage`, and choose the file under Script path.
 2. Set Run every to `30` seconds and click Save. Each update samples CPU activity for about one second. Click the CPU icon to see the results.
 
@@ -23,4 +27,4 @@ In this screenshot, `ffmpeg` was encoding a test clip. It shows 117.6% because e
 
 If two rows have the same name, look at the process ID (PID) underneath each one. A browser can run several helpers at once, each with its own PID.
 
-To follow a process between menu updates, open Activity Monitor, choose CPU, and sort by **% CPU**. To open it from the menu, download [open-activity.sh](/images/guides/cpu-processes-menu-bar/open-activity.sh). Edit the HyperTray monitor, add `activity` under Menu actions, choose that file, and save. [Apple’s guide to CPU activity](https://support.apple.com/guide/activity-monitor/actmntr43452/mac)
+To follow a process between menu updates, open Activity Monitor, choose CPU, and sort by **% CPU**. For the manual setup, download [open-activity.sh](/images/guides/cpu-processes-menu-bar/open-activity.sh). Edit the HyperTray monitor, add `activity` under Menu actions, choose that file, and save. [Apple’s guide to CPU activity](https://support.apple.com/guide/activity-monitor/actmntr43452/mac)

@@ -12,6 +12,10 @@ You return to a project after lunch and the preview tab still shows yesterday’
 
 ## Set the address once
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [Web preview](/plugins/#preview). Start your server and paste its local URL into **Preview URL**. The plugin requires Perl, checks the URL once a minute and includes the button to open it. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 Start the project with its usual command and use the URL it prints. Save both Bash files below in one folder under their original names. Open `server.sh` in a code editor. [server.sh](/images/guides/local-dev-server-menu-bar/server.sh) and [open-preview.sh](/images/guides/local-dev-server-menu-bar/open-preview.sh)
 
 The example checks this address. Change the port or path to match your project.

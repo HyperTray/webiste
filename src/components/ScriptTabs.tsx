@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Terminal, Copy, ClipboardCheck } from "lucide-react";
 import { scriptExamples } from "@/lib/scripts-data";
+import { plugins } from "@/lib/plugins";
+import { publicAsset } from "@/lib/site-url";
 import { highlightShell } from "@/lib/highlight-shell";
 
 export function ScriptTabs() {
@@ -22,6 +24,7 @@ export function ScriptTabs() {
 
   const current = scriptExamples[active];
   const Icon = current.icon;
+  const plugin = plugins.find(({ id }) => id === current.plugin);
 
   const handleCopy = async () => {
     try {
@@ -83,6 +86,12 @@ export function ScriptTabs() {
         <pre className="min-h-0 flex-1 overflow-y-auto whitespace-pre-wrap break-words pr-2 font-mono text-[11px] leading-relaxed">
           <code>{highlightShell(current.code)}</code>
         </pre>
+        {plugin && (
+          <p className="mt-3 text-xs text-muted-foreground">
+            Skip the script in HyperTray 1.3+. Open Community Plugins and choose{" "}
+            <a className="text-brand hover:underline" href={publicAsset("plugins/#" + plugin.id)}>{plugin.name}</a>.
+          </p>
+        )}
         <div className="mt-4 flex shrink-0 items-center gap-3 rounded-md border border-border bg-[oklch(1_0_0_/_0.02)] px-3 py-2">
           <Icon className="h-4 w-4 shrink-0" style={{ color: current.iconColor }} strokeWidth={2} />
           <span className="text-sm font-medium">{current.result}</span>

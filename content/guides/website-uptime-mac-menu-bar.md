@@ -26,7 +26,7 @@ An orange menu bar icon means some checks passed and others failed. Click it to 
 
 ![HyperTray shows one of two URLs up. The homepage has a green dot and 100.0%. The health endpoint has a red dot and 90.0%.](/images/guides/website-uptime-mac-menu-bar/failed-check.png)
 
-*On this local test site, the homepage returned HTTP 200 on all ten checks. The health endpoint returned 404 on its tenth check.*
+*In this example, the homepage returned HTTP 200 on all ten checks. The health endpoint returned 404 on its tenth check.*
 
 When the health endpoint returned 200 again, its dot turned green. Its history still included the failed check, so the percentage rose to 90.9% (ten successful checks out of eleven).
 

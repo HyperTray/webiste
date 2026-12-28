@@ -14,6 +14,10 @@ Before you start a large download, you can check how much room is left by runnin
 
 ## Put the reading beside the clock
 
+In HyperTray 1.3 or later, open **Community Plugins** in the sidebar and select [Free disk space](/plugins/#disk). It checks your home volume once a minute. For an external drive, use the manual version below. Review the files, then choose **I trust these scripts** and **Install & Run**.
+
+**Manual setup**
+
 1. Download [free-space.sh](/images/guides/free-disk-space/free-space.sh), or copy the code below into a file with that name. Save it somewhere you’ll keep it, such as `~/HyperTrayScripts`.
 2. In HyperTray, create a **Custom Script** monitor. Name it `Disk space` and choose `free-space.sh` under Script path.
 3. Set **Run every** to `60` seconds and click Save. The number beside the drive icon updates once a minute while HyperTray is running.
