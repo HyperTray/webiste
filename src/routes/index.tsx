@@ -103,6 +103,8 @@ const btnPrimary =
   "group inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90";
 const btnSecondary =
   "inline-flex items-center gap-2 rounded-lg border border-border bg-[oklch(1_0_0_/_0.04)] px-5 py-2.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]";
+const headerButton =
+  "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-2 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)] sm:px-3.5";
 
 function Step({ n, children }: { n: number; children: ReactNode }) {
   return (
@@ -123,8 +125,8 @@ function Landing() {
       <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden />
 
       <header className="relative z-10">
-        <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 sm:px-6">
-          <Link to="/" className="group flex items-center gap-2.5 font-semibold tracking-tight">
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-1 px-3 py-5 sm:gap-2 sm:px-6">
+          <Link to="/" className="group flex items-center gap-1.5 font-semibold tracking-tight sm:gap-2.5">
             <span className="relative h-7 w-7">
               <img
                 src={publicAsset("logo.svg")}
@@ -165,12 +167,16 @@ function Landing() {
             </Link>
           </div>
           <Link to="/plugins/" className="text-sm text-brand lg:hidden">Plugins</Link>
-          <a
-            href={release.downloadUrl}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
-          >
-            <span className="sm:hidden">DMG</span><span className="hidden sm:inline">DMG · Apple silicon</span> <Download className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className={headerButton} title="GitHub">
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span className="max-[24rem]:sr-only">GitHub</span>
+            </a>
+            <a href={release.downloadUrl} className={headerButton}>
+              <Download className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+              Download
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -210,7 +216,7 @@ function Landing() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a href={release.downloadUrl} className={btnPrimary}>
-            <Download className="h-4 w-4" /> Download DMG for Apple silicon
+            <Download className="h-4 w-4" /> Download
           </a>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
             <Github className="h-4 w-4" /> View on GitHub
@@ -498,7 +504,7 @@ function Landing() {
           </ol>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href={release.downloadUrl} className={btnPrimary}>
-              <Download className="h-4 w-4" /> Download DMG for Apple silicon
+              <Download className="h-4 w-4" /> Download
             </a>
             <a href={REPO_URL} target="_blank" rel="noreferrer" className={btnSecondary}>
               <Github className="h-4 w-4" /> View on GitHub
