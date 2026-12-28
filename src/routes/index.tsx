@@ -1,3 +1,5 @@
+import { PluginIcon } from "@/components/PluginIcon";
+import { plugins, pluginAvailability } from "@/lib/plugins";
 import { pageLinks } from "@/lib/page-head";
 import { sitePages } from "@/lib/site-pages";
 import { releaseAtBuild, useRelease } from "@/lib/use-release";
@@ -121,7 +123,7 @@ function Landing() {
       <div className="pointer-events-none absolute inset-0 grid-lines" aria-hidden />
 
       <header className="relative z-10">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 sm:px-6">
           <Link to="/" className="group flex items-center gap-2.5 font-semibold tracking-tight">
             <span className="relative h-7 w-7">
               <img
@@ -143,7 +145,7 @@ function Landing() {
             </span>
             <span>HyperTray</span>
           </Link>
-          <div className="hidden items-center gap-5 text-sm text-muted-foreground md:flex lg:gap-8">
+          <div className="hidden items-center gap-5 text-sm text-muted-foreground lg:flex">
             <a href="#features" className="transition hover:text-foreground">
               Features
             </a>
@@ -153,9 +155,8 @@ function Landing() {
             <a href="#scripts" className="transition hover:text-foreground">
               Scripts
             </a>
-            <a href="#demo" className="transition hover:text-foreground">
-              Watch demo
-            </a>
+            <a href="#demo" className="transition hover:text-foreground">Watch demo</a>
+            <Link to="/plugins/" className="transition hover:text-foreground">Plugins</Link>
             <Link to="/docs/" className="transition hover:text-foreground">
               Docs
             </Link>
@@ -163,11 +164,12 @@ function Landing() {
               Guides
             </Link>
           </div>
+          <Link to="/plugins/" className="text-sm text-brand lg:hidden">Plugins</Link>
           <a
             href={release.downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-[oklch(1_0_0_/_0.04)] px-3.5 py-1.5 text-sm font-medium transition hover:bg-[oklch(1_0_0_/_0.08)]"
           >
-            DMG · Apple silicon <Download className="h-3.5 w-3.5" />
+            <span className="sm:hidden">DMG</span><span className="hidden sm:inline">DMG · Apple silicon</span> <Download className="h-3.5 w-3.5" />
           </a>
         </nav>
       </header>
@@ -231,6 +233,31 @@ function Landing() {
 
         <TrayEmulator />
         <p className="mt-3 text-xs text-muted-foreground">Interactive preview · sample data</p>
+      </section>
+
+      <section id="plugins" className="relative z-10 mx-auto max-w-6xl px-6 py-10">
+        <div className="surface-card grid items-center gap-8 rounded-2xl p-7 md:grid-cols-2 md:p-12">
+          <div>
+            <p className="text-sm font-medium text-brand">{pluginAvailability(release.version)}</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Community plugins</h2>
+            <p className="mt-4 max-w-md text-muted-foreground">
+              Pick a ready-made monitor for your menu bar. Already use xbar? HyperTray also supports
+              single-file xbar scripts with read-only menus.
+            </p>
+            <Link to="/plugins/" className="mt-6 inline-flex items-center gap-2 font-medium text-brand hover:underline">
+              Browse all {plugins.length} plugins <ArrowRight size={17} />
+            </Link>
+          </div>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {plugins.slice(0, 6).map((plugin) => (
+              <li key={plugin.id}>
+                <Link to="/plugins/" hash={plugin.id} className="flex items-center gap-2 rounded-lg border border-border p-3 text-sm hover:border-brand">
+                  <PluginIcon id={plugin.id} size={16} />{plugin.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Features */}
@@ -446,8 +473,8 @@ function Landing() {
             <h2 className="text-base font-semibold text-foreground">Privacy</h2>
             <p className="mt-2">
               Settings and monitoring history stay on your Mac. There is no HyperTray account and no
-              analytics. Checks contact only the hosts you configure, scripts run locally with your
-              user's permissions, and update checks use GitHub Releases.
+              analytics. HyperTray contacts GitHub for updates and when you browse plugins.
+              Scripts run with your permissions and can access files and the network.
             </p>
           </div>
         </div>

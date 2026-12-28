@@ -27,6 +27,7 @@ export function SiteFooter() {
           .
         </p>
         <nav className="flex flex-wrap justify-center gap-4 font-mono" aria-label="Footer">
+          <Link to="/plugins/" className="hover:text-foreground">Plugins</Link>
           <Link to="/docs/" className="hover:text-foreground">Docs</Link>
           <Link to="/guides/" className="hover:text-foreground">Guides</Link>
           <Link to="/search/" className="hover:text-foreground">Search</Link>

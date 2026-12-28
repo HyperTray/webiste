@@ -1,5 +1,6 @@
 export const sitePages = {
   home: "/",
+  plugins: "/plugins/",
   docs: "/docs/",
   scripts: "/docs/scripts/",
   claudeCodexUsage: "/docs/claude-codex-usage/",
@@ -7,7 +8,7 @@ export const sitePages = {
 } as const;
 
 export const sitePageLastModified: Partial<Record<string, string>> = {
-  [sitePages.home]: "2026-12-19",
+  [sitePages.home]: "2026-12-28",
   [sitePages.docs]: "2026-12-19",
   [sitePages.scripts]: "2026-12-19",
   [sitePages.claudeCodexUsage]: "2026-12-08",
